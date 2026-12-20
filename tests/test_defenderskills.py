@@ -662,6 +662,29 @@ class TestDefenderSkills(unittest.TestCase):
         self.assertEqual(resps[0]["id"], 1)
         self.assertIn("Ignored malformed JSON-RPC frame", err.getvalue())
 
+    def test_list_category_text_and_json(self) -> None:
+        args = ["list", "--root", str(ROOT), "--category", "soc-triage"]
+        code, text, err = self._cli(args)
+        self.assertEqual((code, err), (0, ""))
+        lines = text.splitlines()
+        self.assertEqual(len(lines), TRACK_COUNTS["soc-triage"])
+        self.assertTrue(all("[soc-triage" in line for line in lines))
+
+        code, output, err = self._cli(args + ["--format", "json"])
+        self.assertEqual((code, err), (0, ""))
+        skills = json.loads(output)
+        self.assertEqual([s["name"] for s in skills], [line.split()[0] for line in lines])
+        self.assertEqual({s["category"] for s in skills}, {"soc-triage"})
+
+    def test_list_unknown_category(self) -> None:
+        code, output, err = self._cli(
+            ["list", "--root", str(ROOT), "--category", "unknown", "--format", "json"]
+        )
+        self.assertEqual((code, output), (2, ""))
+        self.assertIn("Unknown category 'unknown'", err)
+        for track in TRACK_COUNTS:
+            self.assertIn(track, err)
+
     def test_cli_validate_doctor_and_commands(self) -> None:
         code, out, err = self._cli(["validate", "--root", str(ROOT)])
         self.assertEqual((code, err), (0, ""))

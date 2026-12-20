@@ -17,6 +17,13 @@ from defenderskills.timeline import load_timeline_entries, render_timeline_markd
 
 def _cmd_list(args: argparse.Namespace) -> int:
     skills = discover_skills(Path(args.root).resolve() / "skills")
+    if args.category is not None:
+        categories = sorted({skill.category for skill in skills})
+        if args.category not in categories:
+            valid = ", ".join(categories) or "(none found)"
+            print(f"Unknown category {args.category!r}. Valid categories: {valid}", file=sys.stderr)
+            return 2
+        skills = [skill for skill in skills if skill.category == args.category]
     if args.format == "json":
         print(json.dumps([s.to_dict() for s in skills], indent=2))
         return 0
@@ -122,6 +129,7 @@ def build_parser() -> argparse.ArgumentParser:
     pl = sub.add_parser("list", help="List defensive skills")
     pl.add_argument("--root", default=".")
     pl.add_argument("--format", choices=["text", "json"], default="text")
+    pl.add_argument("--category", help="Show only skills in one track, e.g. soc-triage")
     pl.set_defaults(func=_cmd_list)
     pv = sub.add_parser("validate", help="Validate SKILL.md specs & zero-network gate")
     pv.add_argument("--root", default=".")

@@ -45,7 +45,7 @@ The package is installed from this checkout; it is not published on PyPI.
 
 | Command | Purpose |
 | :--- | :--- |
-| `defenderskills list [--root .] [--format text\|json]` | List discovered skills with category and startup-token estimate. |
+| `defenderskills list [--root .] [--category TRACK] [--format text\|json]` | List skills with category and startup-token estimate. Filter by one track (e.g. `--category soc-triage`) in text or JSON. An unknown category lists valid tracks and exits with status 2. |
 | `defenderskills validate [--root .]` | Validate frontmatter, token budget, naming, and zero-network rules for skill scripts. |
 | `defenderskills doctor [--root .]` | Print root, skill count, and warning count; exits non-zero on warnings. |
 | `defenderskills triage-eml <file.eml> [--format text\|json]` | Offline header/auth/attachment/IOC triage and risk verdict. |
