@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - `defenderskills list --category <track>` filters the catalog to one defensive track in both text and JSON output; an unknown category prints the valid tracks on stderr and exits with status 2. Tests cover text/JSON matching, ordering and the invalid-category error (contributor PR #7 by barkya28; closes #5).
 
+### Fixed
+
+- Hardened the aggregate `ci-ok` job: it now always runs (`if: always()`) and fails unless `test-matrix` and `zero-network-audit` both succeeded, so skipped or failed jobs can no longer satisfy branch protection or Dependabot auto-merge.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
