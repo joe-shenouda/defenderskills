@@ -1,6 +1,6 @@
 {
   "name": "defenderskills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only defensive blue-team & DFIR Agent Skills and local forensic MCP server.",
   "skills": "./skills",
   "mcpServers": {

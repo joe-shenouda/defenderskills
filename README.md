@@ -18,7 +18,7 @@
 
 A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, strictly read-only Python forensic CLI and a 6-tool JSON-RPC 2.0 stdio MCP server. It helps SOC analysts and incident responders triage alerts, inspect suspicious emails offline, extract and defang IOCs, summarize logs, and build chronological UTC incident timelines without letting a language model guess at deterministic facts.
 
-## What ships in v0.1.0
+## What ships
 
 - **52 validated skills across 8 defensive tracks** (including the full 50+ catalog expansion originally planned for a later release).
 - **Progressive-disclosure skill layout:** every `skills/<name>/SKILL.md` keeps its YAML frontmatter at 260 characters or fewer, so a large catalog can coexist without flooding the model context window.

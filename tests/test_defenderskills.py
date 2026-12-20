@@ -793,7 +793,7 @@ class TestDefenderSkills(unittest.TestCase):
             self.assertIsNone(FORBIDDEN_NET_RE.search(clean), clean)
 
     def test_manifest_metadata_and_readme_catalog(self) -> None:
-        self.assertEqual(__version__, "0.1.0")
+        self.assertEqual(__version__, "0.1.1")
         manifest = json.loads(
             (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
@@ -805,7 +805,7 @@ class TestDefenderSkills(unittest.TestCase):
         self.assertEqual(server["args"], ["mcp", "--root", "."])
         pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn('name = "defenderskills"', pyproject)
-        self.assertIn('version = "0.1.0"', pyproject)
+        self.assertIn('version = "0.1.1"', pyproject)
         self.assertIn("dependencies = []", pyproject)
         self.assertIn('defenderskills = "defenderskills.cli:main"', pyproject)
         for name in ("README.md", "LICENSE", "SECURITY.md", "AGENTS.md"):
