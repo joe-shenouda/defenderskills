@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from defenderskills import __version__
-from defenderskills.catalog import discover_skills
+from defenderskills.catalog import discover_skills, resolve_skills_root
 from defenderskills.iocs import extract_iocs
 from defenderskills.log_triage import summarize_log_file
 from defenderskills.mcp_server import run_stdio_server
@@ -16,7 +16,7 @@ from defenderskills.timeline import load_timeline_entries, render_timeline_markd
 
 
 def _cmd_list(args: argparse.Namespace) -> int:
-    skills = discover_skills(Path(args.root).resolve() / "skills")
+    skills = discover_skills(resolve_skills_root(Path(args.root).resolve()))
     if args.category is not None:
         categories = sorted({skill.category for skill in skills})
         if args.category not in categories:
@@ -35,7 +35,7 @@ def _cmd_list(args: argparse.Namespace) -> int:
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
-    skills = discover_skills(Path(args.root).resolve() / "skills")
+    skills = discover_skills(resolve_skills_root(Path(args.root).resolve()))
     if not skills:
         sys.stderr.write("Validation failed: no skills discovered under skills/.\n")
         return 1
@@ -106,7 +106,7 @@ def _cmd_mcp(args: argparse.Namespace) -> int:
 
 def _cmd_doctor(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
-    skills = discover_skills(root / "skills")
+    skills = discover_skills(resolve_skills_root(root))
     warns = sum(1 for s in skills if s.warnings)
     print(
         f"defenderskills doctor (v{__version__})\n"

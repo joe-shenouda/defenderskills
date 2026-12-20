@@ -2,9 +2,12 @@
 
 # defenderskills
 
+**Turn Claude Code, Codex, and Cursor into a read-only SOC & DFIR analyst — 100% offline, defanged by default, zero cloud evidence leaks.**
+
 **52 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/defenderskills.svg)](https://pypi.org/project/defenderskills/)
 [![CI](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/defenderskills/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/defenderskills)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
@@ -18,6 +21,20 @@
 
 A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, strictly read-only Python forensic CLI and a 6-tool JSON-RPC 2.0 stdio MCP server. It helps SOC analysts and incident responders triage alerts, inspect suspicious emails offline, extract and defang IOCs, summarize logs, and build chronological UTC incident timelines without letting a language model guess at deterministic facts.
 
+## 52 skills across 8 tracks
+
+| # | Track | Skills | What it covers |
+| :---: | :--- | :---: | :--- |
+| 1 | **SOC Triage** (`soc-triage`) | 8 | Alert triage, false positives, severity scoring, escalation, correlation, queue prioritization |
+| 2 | **Email Defense** (`email-defense`) | 6 | Phishing forensics, BEC headers, attachments, DMARC, URL reputation prep, quarantine review |
+| 3 | **Threat Hunting** (`threat-hunting`) | 8 | Log hunting, auth anomalies, beacons, cloud audit, persistence, lateral movement, process lineage, IOC sweeps |
+| 4 | **Incident Response** (`incident-response`) | 8 | Timelines, containment, root cause, postmortems, evidence, ransomware, credential compromise, recovery |
+| 5 | **Detection Engineering** (`detection-engineering`) | 6 | Rule review, noise tuning, coverage gaps, dedup, Sigma drafting, test plans |
+| 6 | **Vulnerability Defense** (`vuln-defense`) | 6 | CVE impact, patch verification, SBOM risk, hardening, exposed services, exceptions |
+| 7 | **OSINT Enrichment** (`osint-enrichment`) | 5 | IOC prep, domain age, infrastructure pivoting, evidence packaging, threat report triage |
+| 8 | **Reporting & Executive** (`reporting-exec`) | 5 | Executive briefs, shift handoffs, compliance evidence, risk register, lessons learned |
+| | **Total** | **52** | **8 defensive tracks, 100% read-only and offline** |
+
 ## What ships
 
 - **52 validated skills across 8 defensive tracks** (including the full 50+ catalog expansion originally planned for a later release).
@@ -29,17 +46,30 @@ A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, 
 
 ## Quick start
 
-Requires Python 3.10 or newer. No third-party runtime dependencies.
+### Agent Skills
+
+Install the 52-skill catalog into Claude Code, Codex, Cursor, or any compatible Agent Skills client:
 
 ```bash
-git clone https://github.com/joe-shenouda/defenderskills.git
-cd defenderskills
-python -m pip install --no-deps -e .
-defenderskills doctor
-defenderskills validate
+npx skills add joe-shenouda/defenderskills
 ```
 
-The package is installed from this checkout; it is not published on PyPI.
+### Forensic CLI and MCP server
+
+```bash
+pipx install defenderskills
+# or run it without installing:
+uvx defenderskills --help
+```
+
+Requires Python 3.10 or newer. No third-party runtime dependencies. Wheels bundle the complete 52-skill catalog, so `defenderskills validate`, `defenderskills doctor`, and the MCP `list_skills`/`get_skill` tools work from any directory; pass `--root` to analyze evidence in a specific workspace.
+
+```bash
+defenderskills doctor
+defenderskills list --category soc-triage
+```
+
+For development from a checkout, see [Development](#development).
 
 ## CLI reference
 
@@ -55,6 +85,8 @@ The package is installed from this checkout; it is not published on PyPI.
 | `defenderskills mcp [--root .]` | Run the read-only JSON-RPC 2.0 stdio MCP server. |
 
 ### Examples
+
+From a repository checkout (replace the fixture paths with your own files when installed via pipx or uvx):
 
 ```bash
 defenderskills triage-eml fixtures/sample_phish.eml
@@ -148,18 +180,18 @@ defenderskills validate
 defenderskills doctor
 ```
 
-CI runs the test suite on Ubuntu and Windows with Python 3.10, 3.12, and 3.13 (macOS passed the initial matrix run), runs the skill validation and CLI fixture checks, runs a zero-network audit that fails on outbound-network patterns in `src/defenderskills/`, and aggregates into `ci-ok`.
+CI runs the test suite on Ubuntu and Windows with Python 3.10, 3.12, and 3.13, runs the skill validation and CLI fixture checks, runs a zero-network audit that fails on outbound-network patterns in `src/defenderskills/`, builds the sdist and wheel and smoke-tests the installed wheel from outside the checkout, and aggregates into `ci-ok`.
 
 ## Repository layout
 
 ```text
 defenderskills/
-├── pyproject.toml
+├── pyproject.toml / setup.py / MANIFEST.in
 ├── .claude-plugin/plugin.json
 ├── AGENTS.md / SECURITY.md / CONTRIBUTING.md / CHANGELOG.md / LICENSE / README.md
 ├── docs/assets/demo.gif
 ├── .github/
-│   ├── workflows/{ci,dependabot-auto-merge,scorecard}.yml
+│   ├── workflows/{ci,dependabot-auto-merge,release,scorecard}.yml
 │   ├── dependabot.yml
 │   ├── CODEOWNERS
 │   ├── PULL_REQUEST_TEMPLATE.md
@@ -180,9 +212,10 @@ defenderskills/
 
 ## Roadmap
 
-- **v0.1.0 (this release):** 52-skill 8-track catalog, read-only CLI, 6-tool MCP server, validator, scaffolder, fixtures, expanded tests, CI.
-- **Next — read-only PCAP and EVTX bridges:** optional local connectors for offline packet-summary and event-log exports.
-- **Later — STIX 2.1 and case-bundle export:** export defanged IOC bundles and incident timelines as STIX 2.1 JSON and portable Markdown case archives.
+- **v0.1.1 (current):** 52-skill 8-track catalog, `list --category` filtering, self-contained wheels for `pipx`/`uvx`, PyPI OIDC trusted publishing, and launch-ready README.
+- **v0.1.0:** initial 52-skill 8-track catalog, read-only CLI, 6-tool MCP server, validator, scaffolder, fixtures, expanded tests, and CI.
+- **Next — read-only PCAP and EVTX bridges:** optional local connectors for offline packet-summary and event-log exports (the EVTX connector is tracked in issue #9).
+- **Later — STIX 2.1 and case-bundle export:** export defanged IOC bundles and incident timelines as STIX 2.1 JSON and portable Markdown case archives (issues #3 and #4).
 
 ## Contributing
 

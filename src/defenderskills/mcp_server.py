@@ -7,7 +7,12 @@ from pathlib import Path
 from typing import Any, TextIO
 
 from defenderskills import __version__
-from defenderskills.catalog import SKILL_NAME_RE, discover_skills
+from defenderskills.catalog import (
+    SKILL_NAME_RE,
+    discover_skills,
+    resolve_skill_file,
+    resolve_skills_root,
+)
 from defenderskills.iocs import extract_iocs
 from defenderskills.log_triage import summarize_log_file
 from defenderskills.phish_triage import triage_eml_file
@@ -131,7 +136,7 @@ def _string_arg(args: dict[str, Any], key: str) -> str:
 
 def _dispatch_tool(root: Path, name: str, args: dict[str, Any]) -> dict[str, Any]:
     if name == "list_skills":
-        skills = [s.to_dict() for s in discover_skills(root / "skills")]
+        skills = [s.to_dict() for s in discover_skills(resolve_skills_root(root))]
         return _text_result({"count": len(skills), "skills": skills})
     if name == "get_skill":
         skill_name = str(args.get("name") or "").strip()
@@ -139,7 +144,10 @@ def _dispatch_tool(root: Path, name: str, args: dict[str, Any]) -> dict[str, Any
             raise ValueError(f"Invalid skill name: {skill_name or '<empty>'}")
         target = _safe_path(root, f"skills/{skill_name}/SKILL.md")
         if not target.is_file():
-            raise FileNotFoundError(f"Skill not found: {skill_name}")
+            fallback = resolve_skill_file(root, skill_name)
+            if fallback is None:
+                raise FileNotFoundError(f"Skill not found: {skill_name}")
+            target = fallback
         return _text_result(target.read_text(encoding="utf-8"))
     if name == "triage_eml":
         return _text_result(triage_eml_file(_safe_path(root, _string_arg(args, "path"))).to_dict())
