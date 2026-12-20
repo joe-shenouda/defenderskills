@@ -9,8 +9,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - PyPI OIDC Trusted Publishing workflow (`.github/workflows/release.yml`, pinned actions, release-published and guarded main-branch dispatch) plus a `package-smoke` CI job that installs the built wheel outside the checkout and verifies the bundled catalog and MCP tools.
-- Self-contained sdist/wheel builds now bundle the 52-skill catalog (`setup.py` build hook + `MANIFEST.in`), and the CLI/MCP catalog resolves to the bundled skills when `--root` has no `skills/` directory. `pipx install defenderskills` and `uvx defenderskills` now work from any directory.
-- README launch section with a pain-first lead line, compact 8-track × 52-skill table, and one-command install instructions for `npx skills add joe-shenouda/defenderskills`, `pipx install defenderskills`, and `uvx defenderskills`.
+- Self-contained sdist/wheel builds now bundle the 52-skill catalog (`setup.py` build hook + `MANIFEST.in`), and the CLI/MCP catalog resolves to the bundled skills when `--root` has no `skills/` directory, so once the PyPI pending publisher is configured, `pipx install defenderskills` and `uvx defenderskills` will work from any directory.
+- README launch section with a pain-first lead line, compact 8-track × 52-skill table, one-command `npx skills add joe-shenouda/defenderskills` instructions, and clearly marked PyPI install guidance pending trusted-publisher setup.
 - `defenderskills list --category <track>` filters the catalog to one defensive track in both text and JSON output; an unknown category prints the valid tracks on stderr and exits with status 2. Tests cover text/JSON matching, ordering and the invalid-category error (contributor PR #7 by barkya28; closes #5).
 
 ### Fixed

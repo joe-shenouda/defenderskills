@@ -7,7 +7,6 @@
 **52 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/defenderskills.svg)](https://pypi.org/project/defenderskills/)
 [![CI](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/defenderskills/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/defenderskills)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
@@ -56,18 +55,17 @@ npx skills add joe-shenouda/defenderskills
 
 ### Forensic CLI and MCP server
 
-```bash
-pipx install defenderskills
-# or run it without installing:
-uvx defenderskills --help
-```
-
-Requires Python 3.10 or newer. No third-party runtime dependencies. Wheels bundle the complete 52-skill catalog, so `defenderskills validate`, `defenderskills doctor`, and the MCP `list_skills`/`get_skill` tools work from any directory; pass `--root` to analyze evidence in a specific workspace.
+PyPI publishing is wired through OIDC Trusted Publishing (`.github/workflows/release.yml`) and the wheel bundles all 52 skills, but the first upload is pending a one-time trusted-publisher setup in the PyPI account. Until then, install from a checkout:
 
 ```bash
+git clone https://github.com/joe-shenouda/defenderskills.git
+cd defenderskills
+python -m pip install --no-deps -e .
 defenderskills doctor
-defenderskills list --category soc-triage
+defenderskills validate
 ```
+
+Requires Python 3.10 or newer. No third-party runtime dependencies. Once the first PyPI release is live, `pipx install defenderskills` and `uvx defenderskills` will install the same self-contained wheel (with the 52-skill catalog available from any directory).
 
 For development from a checkout, see [Development](#development).
 
@@ -212,7 +210,7 @@ defenderskills/
 
 ## Roadmap
 
-- **v0.1.1 (current):** 52-skill 8-track catalog, `list --category` filtering, self-contained wheels for `pipx`/`uvx`, PyPI OIDC trusted publishing, and launch-ready README.
+- **v0.1.1 (current):** 52-skill 8-track catalog, `list --category` filtering, self-contained wheels ready for `pipx`/`uvx`, PyPI OIDC trusted publishing workflow (awaiting one-time PyPI pending-publisher setup), and launch-ready README.
 - **v0.1.0:** initial 52-skill 8-track catalog, read-only CLI, 6-tool MCP server, validator, scaffolder, fixtures, expanded tests, and CI.
 - **Next — read-only PCAP and EVTX bridges:** optional local connectors for offline packet-summary and event-log exports (the EVTX connector is tracked in issue #9).
 - **Later — STIX 2.1 and case-bundle export:** export defanged IOC bundles and incident timelines as STIX 2.1 JSON and portable Markdown case archives (issues #3 and #4).
