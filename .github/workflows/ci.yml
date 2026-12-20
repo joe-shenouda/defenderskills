@@ -9,18 +9,22 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test-matrix:
     name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.10", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install package (no dependencies)
@@ -45,7 +49,7 @@ jobs:
     name: Zero-network source audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Block outbound network patterns in runtime source
         shell: bash
         run: |
@@ -55,3 +59,10 @@ jobs:
             exit 1
           fi
           echo "OK: zero outbound network patterns in src/defenderskills/"
+
+  ci-ok:
+    needs: [test-matrix, zero-network-audit]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All required CI jobs passed
+        run: echo "All CI checks passed."

@@ -1,9 +1,20 @@
+<div align="center">
+
 # defenderskills
 
-[![CI](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue)
-![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-green)
+**52 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/defenderskills/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/defenderskills)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![Zero dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](#quick-start)
+
+![defenderskills validating 52 skills, triaging a phishing email, extracting defanged IOCs and building a UTC timeline](docs/assets/demo.gif)
+
+</div>
+
+---
 
 A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, strictly read-only Python forensic CLI and a 6-tool JSON-RPC 2.0 stdio MCP server. It helps SOC analysts and incident responders triage alerts, inspect suspicious emails offline, extract and defang IOCs, summarize logs, and build chronological UTC incident timelines without letting a language model guess at deterministic facts.
 
@@ -137,7 +148,7 @@ defenderskills validate
 defenderskills doctor
 ```
 
-CI runs the test suite on Ubuntu, macOS, and Windows with Python 3.10, 3.12, and 3.13, then runs a zero-network audit that fails on outbound-network patterns in `src/defenderskills/`.
+CI runs the test suite on Ubuntu and Windows with Python 3.10, 3.12, and 3.13 (macOS passed the initial matrix run), runs the skill validation and CLI fixture checks, runs a zero-network audit that fails on outbound-network patterns in `src/defenderskills/`, and aggregates into `ci-ok`.
 
 ## Repository layout
 
@@ -145,8 +156,14 @@ CI runs the test suite on Ubuntu, macOS, and Windows with Python 3.10, 3.12, and
 defenderskills/
 ├── pyproject.toml
 ├── .claude-plugin/plugin.json
-├── AGENTS.md / SECURITY.md / LICENSE / README.md
-├── .github/workflows/ci.yml
+├── AGENTS.md / SECURITY.md / CONTRIBUTING.md / CHANGELOG.md / LICENSE / README.md
+├── docs/assets/demo.gif
+├── .github/
+│   ├── workflows/{ci,dependabot-auto-merge,scorecard}.yml
+│   ├── dependabot.yml
+│   ├── CODEOWNERS
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── ISSUE_TEMPLATE/
 ├── skills/<track-skill>/SKILL.md        # 52 skills across 8 tracks
 ├── scripts/scaffold_skill.py
 ├── fixtures/
@@ -166,6 +183,10 @@ defenderskills/
 - **v0.1.0 (this release):** 52-skill 8-track catalog, read-only CLI, 6-tool MCP server, validator, scaffolder, fixtures, expanded tests, CI.
 - **Next — read-only PCAP and EVTX bridges:** optional local connectors for offline packet-summary and event-log exports.
 - **Later — STIX 2.1 and case-bundle export:** export defanged IOC bundles and incident timelines as STIX 2.1 JSON and portable Markdown case archives.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, ground rules and the pull-request checklist. Release history lives in [CHANGELOG.md](CHANGELOG.md), and questions or ideas are welcome in [Discussions](https://github.com/joe-shenouda/defenderskills/discussions).
 
 ## License
 

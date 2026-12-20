@@ -24,6 +24,12 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/joe-shenouda/defenderskills"
+Repository = "https://github.com/joe-shenouda/defenderskills"
+Issues = "https://github.com/joe-shenouda/defenderskills/issues"
+Changelog = "https://github.com/joe-shenouda/defenderskills/blob/main/CHANGELOG.md"
+
 [project.scripts]
 defenderskills = "defenderskills.cli:main"
 
