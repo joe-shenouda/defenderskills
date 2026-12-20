@@ -8,10 +8,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- PyPI OIDC Trusted Publishing workflow (`.github/workflows/release.yml`, pinned actions, release-published and guarded main-branch dispatch) plus a `package-smoke` CI job that installs the built wheel outside the checkout and verifies the bundled catalog and MCP tools.
+- Self-contained sdist/wheel builds now bundle the 52-skill catalog (`setup.py` build hook + `MANIFEST.in`), and the CLI/MCP catalog resolves to the bundled skills when `--root` has no `skills/` directory. `pipx install defenderskills` and `uvx defenderskills` now work from any directory.
+- README launch section with a pain-first lead line, compact 8-track × 52-skill table, and one-command install instructions for `npx skills add joe-shenouda/defenderskills`, `pipx install defenderskills`, and `uvx defenderskills`.
 - `defenderskills list --category <track>` filters the catalog to one defensive track in both text and JSON output; an unknown category prints the valid tracks on stderr and exits with status 2. Tests cover text/JSON matching, ordering and the invalid-category error (contributor PR #7 by barkya28; closes #5).
 
 ### Fixed
 
+- `defenderskills validate`, `doctor`, `list`, and MCP `list_skills`/`get_skill` fall back to the wheel-bundled catalog when the workspace root has no `skills/` directory, so installed CLI and MCP users see all 52 skills.
 - Hardened the aggregate `ci-ok` job: it now always runs (`if: always()`) and fails unless `test-matrix` and `zero-network-audit` both succeeded, so skipped or failed jobs can no longer satisfy branch protection or Dependabot auto-merge.
 
 ## [0.1.0] - 2026-12-20

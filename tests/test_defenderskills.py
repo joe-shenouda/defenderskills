@@ -115,6 +115,53 @@ class TestDefenderSkills(unittest.TestCase):
         ):
             self.assertEqual(by_name[starter].category, category)
 
+    def test_bundled_catalog_fallback_for_installed_cli_and_mcp(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            with mock.patch("defenderskills.catalog.BUNDLED_SKILLS_DIR", ROOT / "skills"):
+                code, out, err = self._cli(["validate", "--root", str(tmp)])
+                self.assertEqual((code, err), (0, ""))
+                self.assertIn("OK: validated 52 defensive skill(s)", out)
+                code, out, err = self._cli(["doctor", "--root", str(tmp)])
+                self.assertEqual((code, err), (0, ""))
+                self.assertIn("52 discovered (0 with warnings)", out)
+                code, out, _ = self._cli(["list", "--root", str(tmp), "--format", "json"])
+                self.assertEqual(code, 0)
+                self.assertEqual(len(json.loads(out)), EXPECTED_TOTAL_SKILLS)
+                code, out, err = self._cli(
+                    ["list", "--root", str(tmp), "--category", "threat-hunting"]
+                )
+                self.assertEqual((code, err), (0, ""))
+                self.assertEqual(len(out.splitlines()), TRACK_COUNTS["threat-hunting"])
+                reqs = [
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 1,
+                        "method": "tools/call",
+                        "params": {"name": "list_skills", "arguments": {}},
+                    },
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 2,
+                        "method": "tools/call",
+                        "params": {"name": "get_skill", "arguments": {"name": "alert-triage"}},
+                    },
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 3,
+                        "method": "tools/call",
+                        "params": {"name": "get_skill", "arguments": {"name": "no-such-skill"}},
+                    },
+                ]
+                code, out, err = _run_mcp(tmp, reqs)
+                self.assertEqual((code, err), (0, ""))
+                resps = _response_map(out)
+                self.assertEqual(
+                    resps[1]["result"]["structuredContent"]["count"], EXPECTED_TOTAL_SKILLS
+                )
+                self.assertIn("# Alert Triage", resps[2]["result"]["content"][0]["text"])
+                self.assertIn("error", resps[3])
+
     def test_catalog_flags_bad_frontmatter_budgets_and_network_scripts(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             skills_root = Path(td) / "skills"
@@ -808,7 +855,7 @@ class TestDefenderSkills(unittest.TestCase):
         self.assertIn('version = "0.1.1"', pyproject)
         self.assertIn("dependencies = []", pyproject)
         self.assertIn('defenderskills = "defenderskills.cli:main"', pyproject)
-        for name in ("README.md", "LICENSE", "SECURITY.md", "AGENTS.md"):
+        for name in ("README.md", "LICENSE", "SECURITY.md", "AGENTS.md", "setup.py", "MANIFEST.in"):
             self.assertTrue((ROOT / name).is_file(), name)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for skill in discover_skills(ROOT / "skills"):

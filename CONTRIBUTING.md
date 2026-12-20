@@ -26,5 +26,5 @@ Requires Python 3.10 or newer (stdlib only).
 ## Pull requests
 
 - Keep PRs focused and describe what changed and how you tested it.
-- CI must pass on Ubuntu and Windows across Python 3.10, 3.12 and 3.13 plus the zero-network gate and aggregate `ci-ok` (macOS passed the initial matrix run).
+- CI must pass on Ubuntu and Windows across Python 3.10, 3.12 and 3.13, plus the zero-network gate, the wheel package-smoke job and aggregate `ci-ok`.
 - Report security issues privately as described in SECURITY.md rather than opening a public issue.

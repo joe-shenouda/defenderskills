@@ -22,6 +22,27 @@ FORBIDDEN_NET_RE = re.compile(
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.S)
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MAX_FRONTMATTER_CHARS = 260
+BUNDLED_SKILLS_DIR = Path(__file__).resolve().parent / "_skills"
+
+
+def resolve_skills_root(root: Path) -> Path:
+    """Return workspace skills/ when present, otherwise the wheel-bundled catalog."""
+    candidate = root / "skills"
+    if candidate.is_dir():
+        return candidate
+    if BUNDLED_SKILLS_DIR.is_dir():
+        return BUNDLED_SKILLS_DIR
+    return candidate
+
+
+def resolve_skill_file(root: Path, skill_name: str) -> Path | None:
+    """Return a workspace SKILL.md when present, otherwise the bundled one."""
+    workspace_skills = root / "skills"
+    if workspace_skills.is_dir():
+        candidate = workspace_skills / skill_name / "SKILL.md"
+        return candidate if candidate.is_file() else None
+    bundled = BUNDLED_SKILLS_DIR / skill_name / "SKILL.md"
+    return bundled if bundled.is_file() else None
 
 
 def _parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
