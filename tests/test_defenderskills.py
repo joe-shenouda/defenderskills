@@ -638,6 +638,39 @@ class TestDefenderSkills(unittest.TestCase):
             self.assertEqual(resps[19]["result"]["structuredContent"]["total_events"], 2)
             self.assertEqual(len(TOOLS_SCHEMA), 6)
 
+    def test_mcp_tools_declare_explicit_read_only_annotations(self) -> None:
+        code, out, err = _run_mcp(
+            ROOT, [{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}]
+        )
+        self.assertEqual((code, err), (0, ""))
+        resps = _response_map(out)
+        tools = resps[1]["result"]["tools"]
+        self.assertEqual([tool["name"] for tool in tools], TOOL_NAMES)
+        expected = {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        }
+        for tool in tools:
+            annotations = tool.get("annotations")
+            self.assertIsInstance(annotations, dict, f"{tool['name']} missing annotations")
+            assert isinstance(annotations, dict)
+            self.assertTrue(annotations.get("title"), f"{tool['name']} missing title")
+            for key, value in expected.items():
+                self.assertIn(key, annotations, f"{tool['name']} missing {key}")
+                self.assertIsInstance(
+                    annotations[key], bool, f"{tool['name']}.{key} must be a JSON boolean"
+                )
+                self.assertIs(annotations[key], value, f"{tool['name']}.{key}")
+        # Re-parse the raw wire response to prove booleans survive JSON encoding.
+        wire_tools = json.loads(out)["result"]["tools"]
+        self.assertEqual(len(wire_tools), 6)
+        for tool in wire_tools:
+            for key in expected:
+                self.assertIsInstance(tool["annotations"][key], bool, f"{tool['name']}.{key}")
+                self.assertIs(tool["annotations"][key], expected[key], f"{tool['name']}.{key}")
+
     def test_mcp_get_skill_reads_all_catalog_entries(self) -> None:
         skills = discover_skills(ROOT / "skills")
         reqs = [
@@ -840,7 +873,7 @@ class TestDefenderSkills(unittest.TestCase):
             self.assertIsNone(FORBIDDEN_NET_RE.search(clean), clean)
 
     def test_manifest_metadata_and_readme_catalog(self) -> None:
-        self.assertEqual(__version__, "0.1.1")
+        self.assertEqual(__version__, "0.1.2")
         manifest = json.loads(
             (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
@@ -852,7 +885,7 @@ class TestDefenderSkills(unittest.TestCase):
         self.assertEqual(server["args"], ["mcp", "--root", "."])
         pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn('name = "defenderskills"', pyproject)
-        self.assertIn('version = "0.1.1"', pyproject)
+        self.assertIn('version = "0.1.2"', pyproject)
         self.assertIn("dependencies = []", pyproject)
         self.assertIn('defenderskills = "defenderskills.cli:main"', pyproject)
         for name in ("README.md", "LICENSE", "SECURITY.md", "AGENTS.md", "setup.py", "MANIFEST.in"):

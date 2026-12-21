@@ -18,11 +18,23 @@ from defenderskills.log_triage import summarize_log_file
 from defenderskills.phish_triage import triage_eml_file
 from defenderskills.timeline import load_timeline_entries, render_timeline_markdown
 
+def _read_only_annotations(title: str) -> dict[str, Any]:
+    """Return MCP annotations for strictly read-only, offline, deterministic tools."""
+    return {
+        "title": title,
+        "readOnlyHint": True,
+        "destructiveHint": False,
+        "idempotentHint": True,
+        "openWorldHint": False,
+    }
+
+
 TOOLS_SCHEMA = [
     {
         "name": "list_skills",
         "description": "List all available defensive skills in skills/",
         "inputSchema": {"type": "object", "properties": {}},
+        "annotations": _read_only_annotations("List defensive skills"),
     },
     {
         "name": "get_skill",
@@ -32,6 +44,7 @@ TOOLS_SCHEMA = [
             "properties": {"name": {"type": "string"}},
             "required": ["name"],
         },
+        "annotations": _read_only_annotations("Read defensive skill instructions"),
     },
     {
         "name": "triage_eml",
@@ -41,6 +54,7 @@ TOOLS_SCHEMA = [
             "properties": {"path": {"type": "string"}},
             "required": ["path"],
         },
+        "annotations": _read_only_annotations("Triage a local .eml file offline"),
     },
     {
         "name": "extract_iocs",
@@ -50,6 +64,7 @@ TOOLS_SCHEMA = [
             "properties": {"text": {"type": "string"}, "defang": {"type": "boolean"}},
             "required": ["text"],
         },
+        "annotations": _read_only_annotations("Extract and defang IOCs"),
     },
     {
         "name": "summarize_log",
@@ -59,6 +74,7 @@ TOOLS_SCHEMA = [
             "properties": {"path": {"type": "string"}},
             "required": ["path"],
         },
+        "annotations": _read_only_annotations("Summarize a local security log"),
     },
     {
         "name": "build_timeline",
@@ -70,6 +86,7 @@ TOOLS_SCHEMA = [
             },
             "required": ["paths"],
         },
+        "annotations": _read_only_annotations("Build a UTC incident timeline"),
     },
 ]
 

@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-21
+
+### Added
+
+- Explicit MCP tool annotations on all six tools (`list_skills`, `get_skill`, `triage_eml`, `extract_iocs`, `summarize_log`, `build_timeline`): `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`, plus human-readable titles. Hosts can now identify every defenderskills tool as read-only, non-destructive, idempotent, and closed-world, addressing the M8ven Trust Index tool-annotation finding.
+- Regression tests assert every `tools/list` entry exposes all four hints as real JSON booleans with the expected values.
+- README embeds the M8ven Score badge for the `joe-shenouda/defenderskills` listing.
+
 ## [0.1.1] - 2026-12-20
 
 ### Added
