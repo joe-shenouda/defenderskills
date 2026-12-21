@@ -223,6 +223,12 @@ defenderskills/
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, ground rules and the pull-request checklist. Release history lives in [CHANGELOG.md](CHANGELOG.md), and questions or ideas are welcome in [Discussions](https://github.com/joe-shenouda/defenderskills/discussions).
 
+## Related tools by the same author
+
+- [evtxlens](https://github.com/joe-shenouda/evtxlens) — Windows Event Viewer rebuilt in Rust + GPUI, with sub-second .evtx triage, a Sigma matcher, process trees and a read-only MCP server.
+- [kestrelvault](https://github.com/joe-shenouda/kestrelvault) — 510-rule detection catalog for Microsoft Sentinel and Microsoft Defender XDR with KQL validation, fixtures and CI/CD.
+- [agent-airlock](https://github.com/joe-shenouda/agent-airlock) — local-first firewall, secret-exfiltration guard, stdio MCP proxy and hidden-git shadow time-machine for AI coding agents.
+
 ## License
 
 MIT © 2026 Joe Shenouda. See [LICENSE](LICENSE).
