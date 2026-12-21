@@ -3,8 +3,8 @@
   "name": "io.github.joe-shenouda/defenderskills",
   "title": "defenderskills",
   "description": "Offline read-only forensic CLI and stdio MCP server with 52 blue-team and DFIR skills.",
-  "version": "0.1.2",
-  "websiteUrl": "https://www.shenouda.nl/coding/#repo-defenderskills",
+  "version": "0.1.3",
+  "websiteUrl": "https://www.shenouda.nl/defenderskills/",
   "repository": {
     "url": "https://github.com/joe-shenouda/defenderskills",
     "source": "github"
