@@ -9,6 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/defenderskills.svg)](https://pypi.org/project/defenderskills/)
 [![M8ven Score](https://m8ven.ai/badge/mcp/joe-shenouda/defenderskills)](https://m8ven.ai/mcp/joe-shenouda/defenderskills?s=readme)
+[![Project page](https://img.shields.io/badge/project-shenouda.nl%2Fdefenderskills-0d8f7d.svg)](https://www.shenouda.nl/defenderskills/)
 [![CI](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/defenderskills/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/defenderskills)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
@@ -213,7 +214,8 @@ defenderskills/
 
 ## Roadmap
 
-- **v0.1.2 (current):** explicit MCP tool annotations on all six tools (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and a clean tag-driven PyPI release.
+- **v0.1.3 (current):** dedicated project page at [shenouda.nl/defenderskills](https://www.shenouda.nl/defenderskills/), `[project.urls] Homepage` moved to that page, and PyPI metadata aligned with the project page.
+- **v0.1.2:** explicit MCP tool annotations on all six tools (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and a clean tag-driven PyPI release.
 - **v0.1.1:** 52-skill 8-track catalog, `list --category` filtering, self-contained wheels for `pipx`/`uvx`, live PyPI OIDC trusted publishing, and launch-ready README.
 - **v0.1.0:** initial 52-skill 8-track catalog, read-only CLI, 6-tool MCP server, validator, scaffolder, fixtures, expanded tests, and CI.
 - **Next — read-only PCAP and EVTX bridges:** optional local connectors for offline packet-summary and event-log exports (the EVTX connector is tracked in issue #9).

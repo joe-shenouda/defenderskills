@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-21
+
+### Added
+
+- Dedicated project page at [shenouda.nl/defenderskills](https://www.shenouda.nl/defenderskills/) with canonical metadata, JSON-LD `SoftwareApplication` data, a 1200x630 OG card (`/og/v2/defenderskills.png`), the demo GIF, links to GitHub/PyPI/M8ven, and a sitemap entry.
+- README project-page badge linking to the shenouda.nl project page.
+
+### Changed
+
+- `[project.urls] Homepage` now points to `https://www.shenouda.nl/defenderskills/` instead of GitHub, supporting domain-consistency checks; `Repository`, `Issues`, and `Changelog` remain on GitHub.
+
 ## [0.1.2] - 2026-12-21
 
 ### Added
