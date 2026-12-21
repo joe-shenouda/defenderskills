@@ -9,6 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/defenderskills.svg)](https://pypi.org/project/defenderskills/)
 [![M8ven Score](https://m8ven.ai/badge/mcp/joe-shenouda/defenderskills)](https://m8ven.ai/mcp/joe-shenouda/defenderskills?s=readme)
+[![Privacy policy](https://img.shields.io/badge/privacy-policy-0d8f7d.svg)](PRIVACY.md)
 [![Project page](https://img.shields.io/badge/project-shenouda.nl%2Fdefenderskills-0d8f7d.svg)](https://www.shenouda.nl/defenderskills/)
 [![CI](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/defenderskills/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/defenderskills)
