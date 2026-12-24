@@ -84,7 +84,7 @@ jobs:
           /tmp/ds-smoke-venv/bin/defenderskills doctor
           /tmp/ds-smoke-venv/bin/defenderskills list --category threat-hunting --format json > /tmp/ds-smoke-skills.json
           /tmp/ds-smoke-venv/bin/python -c "import json; data=json.load(open('/tmp/ds-smoke-skills.json')); assert len(data)==8, len(data); print('bundled category filter ok:', len(data))"
-          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_skills","arguments":{}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_skill","arguments":{"name":"alert-triage"}}}' | /tmp/ds-smoke-venv/bin/defenderskills mcp --root . | /tmp/ds-smoke-venv/bin/python -c "import json,sys; rows=[json.loads(line) for line in sys.stdin if line.strip()]; assert rows[0]['result']['structuredContent']['count']==52; assert '# Alert Triage' in rows[1]['result']['content'][0]['text']; print('bundled MCP catalog ok')"
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_skills","arguments":{}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_skill","arguments":{"name":"alert-triage"}}}' | /tmp/ds-smoke-venv/bin/defenderskills mcp --root . | /tmp/ds-smoke-venv/bin/python -c "import json,sys; rows=[json.loads(line) for line in sys.stdin if line.strip()]; assert rows[0]['result']['structuredContent']['count']==53; assert '# Alert Triage' in rows[1]['result']['content'][0]['text']; print('bundled MCP catalog ok')"
 
   ci-ok:
     needs: [test-matrix, zero-network-audit, package-smoke]

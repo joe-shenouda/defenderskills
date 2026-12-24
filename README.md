@@ -4,7 +4,7 @@
 
 **Turn Claude Code, Codex, and Cursor into a read-only SOC & DFIR analyst — 100% offline, defanged by default, zero cloud evidence leaks.**
 
-**52 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
+**53 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/defenderskills.svg)](https://pypi.org/project/defenderskills/)
@@ -17,7 +17,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Zero dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](#quick-start)
 
-![defenderskills validating 52 skills, triaging a phishing email, extracting defanged IOCs and building a UTC timeline](docs/assets/demo.gif)
+![defenderskills validating 53 skills, triaging a phishing email, extracting defanged IOCs and building a UTC timeline](docs/assets/demo.gif)
 
 </div>
 
@@ -25,23 +25,23 @@
 
 A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, strictly read-only Python forensic CLI and a 6-tool JSON-RPC 2.0 stdio MCP server. It helps SOC analysts and incident responders triage alerts, inspect suspicious emails offline, extract and defang IOCs, summarize logs, and build chronological UTC incident timelines without letting a language model guess at deterministic facts.
 
-## 52 skills across 8 tracks
+## 53 skills across 8 tracks
 
 | # | Track | Skills | What it covers |
 | :---: | :--- | :---: | :--- |
 | 1 | **SOC Triage** (`soc-triage`) | 8 | Alert triage, false positives, severity scoring, escalation, correlation, queue prioritization |
 | 2 | **Email Defense** (`email-defense`) | 6 | Phishing forensics, BEC headers, attachments, DMARC, URL reputation prep, quarantine review |
 | 3 | **Threat Hunting** (`threat-hunting`) | 8 | Log hunting, auth anomalies, beacons, cloud audit, persistence, lateral movement, process lineage, IOC sweeps |
-| 4 | **Incident Response** (`incident-response`) | 8 | Timelines, containment, root cause, postmortems, evidence, ransomware, credential compromise, recovery |
+| 4 | **Incident Response** (`incident-response`) | 9 | Timelines, containment, root cause, postmortems, evidence, ransomware, credential compromise, recovery, EVTX triage |
 | 5 | **Detection Engineering** (`detection-engineering`) | 6 | Rule review, noise tuning, coverage gaps, dedup, Sigma drafting, test plans |
 | 6 | **Vulnerability Defense** (`vuln-defense`) | 6 | CVE impact, patch verification, SBOM risk, hardening, exposed services, exceptions |
 | 7 | **OSINT Enrichment** (`osint-enrichment`) | 5 | IOC prep, domain age, infrastructure pivoting, evidence packaging, threat report triage |
 | 8 | **Reporting & Executive** (`reporting-exec`) | 5 | Executive briefs, shift handoffs, compliance evidence, risk register, lessons learned |
-| | **Total** | **52** | **8 defensive tracks, 100% read-only and offline** |
+| | **Total** | **53** | **8 defensive tracks, 100% read-only and offline** |
 
 ## What ships
 
-- **52 validated skills across 8 defensive tracks** (including the full 50+ catalog expansion originally planned for a later release).
+- **53 validated skills across 8 defensive tracks** (including the full 50+ catalog expansion originally planned for a later release).
 - **Progressive-disclosure skill layout:** every `skills/<name>/SKILL.md` keeps its YAML frontmatter at 260 characters or fewer, so a large catalog can coexist without flooding the model context window.
 - **Deterministic forensic helpers:** offline RFC-5322 `.eml` triage, IOC extraction/defanging, JSONL and plaintext log summaries, and UTC-normalized Markdown timelines.
 - **Read-only MCP server:** six workspace-jailed tools over JSON-RPC 2.0 stdio.
@@ -52,7 +52,7 @@ A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, 
 
 ### Agent Skills
 
-Install the 52-skill catalog into Claude Code, Codex, Cursor, or any compatible Agent Skills client:
+Install the 53-skill catalog into Claude Code, Codex, Cursor, or any compatible Agent Skills client:
 
 ```bash
 npx skills add joe-shenouda/defenderskills
@@ -66,7 +66,7 @@ pipx install defenderskills
 uvx defenderskills --help
 ```
 
-Requires Python 3.10 or newer. No third-party runtime dependencies. Wheels bundle the complete 52-skill catalog, so `defenderskills validate`, `defenderskills doctor`, and the MCP `list_skills`/`get_skill` tools work from any directory; pass `--root` to analyze evidence in a specific workspace.
+Requires Python 3.10 or newer. No third-party runtime dependencies. Wheels bundle the complete 53-skill catalog, so `defenderskills validate`, `defenderskills doctor`, and the MCP `list_skills`/`get_skill` tools work from any directory; pass `--root` to analyze evidence in a specific workspace.
 
 ```bash
 defenderskills doctor
@@ -109,14 +109,14 @@ Verdict: HIGH_RISK (risk 100/100) | Subject: Action Required: Verify Payroll Det
   ...
 ```
 
-## Skill catalog (52 skills, 8 tracks)
+## Skill catalog (53 skills, 8 tracks)
 
 | Track | Count | Skills |
 | :--- | :---: | :--- |
 | **soc-triage** | 8 | `alert-triage`, `false-positive-review`, `severity-scoring`, `escalation-brief`, `alert-enrichment-plan`, `multi-source-alert-correlation`, `analyst-queue-triage`, `incident-declaration-check` |
 | **email-defense** | 6 | `phishing-forensics`, `bec-header-check`, `attachment-triage`, `dmarc-audit`, `url-reputation-prep`, `email-gateway-quarantine-review` |
 | **threat-hunting** | 8 | `log-hunting`, `auth-anomaly-hunt`, `egress-beacon-triage`, `cloud-audit-review`, `persistence-hunt`, `lateral-movement-hunt`, `process-lineage-review`, `ioc-sweep-plan` |
-| **incident-response** | 8 | `incident-timeline`, `containment-checklist`, `root-cause-brief`, `postmortem-draft`, `evidence-preservation-plan`, `ransomware-first-hour`, `credential-compromise-response`, `recovery-validation-plan` |
+| **incident-response** | 9 | `incident-timeline`, `containment-checklist`, `root-cause-brief`, `postmortem-draft`, `evidence-preservation-plan`, `ransomware-first-hour`, `credential-compromise-response`, `recovery-validation-plan`, `evtx-triage` |
 | **detection-engineering** | 6 | `detection-rule-review`, `noise-tuning`, `coverage-gap-audit`, `alert-dedup`, `sigma-rule-drafting`, `detection-test-plan` |
 | **vuln-defense** | 6 | `cve-impact-triage`, `patch-verification`, `sbom-risk-review`, `config-hardening`, `exposed-service-review`, `vulnerability-exception-review` |
 | **osint-enrichment** | 5 | `ioc-enrichment-prep`, `domain-age-triage`, `infra-pivoting`, `evidence-packaging`, `threat-report-triage` |
@@ -200,7 +200,7 @@ defenderskills/
 │   ├── CODEOWNERS
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── ISSUE_TEMPLATE/
-├── skills/<track-skill>/SKILL.md        # 52 skills across 8 tracks
+├── skills/<track-skill>/SKILL.md        # 53 skills across 8 tracks
 ├── scripts/scaffold_skill.py
 ├── fixtures/
 │   ├── sample_phish.eml
