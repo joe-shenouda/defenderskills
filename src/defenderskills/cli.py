@@ -9,9 +9,10 @@ from pathlib import Path
 from defenderskills import __version__
 from defenderskills.catalog import discover_skills, resolve_skills_root
 from defenderskills.iocs import extract_iocs
-from defenderskills.log_triage import summarize_log_file
+from defenderskills.log_triage import render_log_summary_markdown, summarize_log_file
 from defenderskills.mcp_server import run_stdio_server
 from defenderskills.phish_triage import triage_eml_file
+from defenderskills.stix import email_verdict_to_stix_bundle, iocs_to_stix_bundle
 from defenderskills.timeline import load_timeline_entries, render_timeline_markdown
 
 
@@ -53,6 +54,9 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 def _cmd_triage_eml(args: argparse.Namespace) -> int:
     v = triage_eml_file(Path(args.eml_file).resolve())
+    if args.format == "stix":
+        print(json.dumps(email_verdict_to_stix_bundle(v), indent=2))
+        return 0
     if args.format == "json":
         print(json.dumps(v.to_dict(), indent=2))
         return 0
@@ -72,31 +76,34 @@ def _cmd_extract_iocs(args: argparse.Namespace) -> int:
         if args.input == "-"
         else Path(args.input).read_text(encoding="utf-8", errors="replace")
     )
-    print(
-        json.dumps(
-            extract_iocs(
-                text,
-                include_private_ips=args.include_private,
-                defang_output=not args.raw,
-            ).to_dict(),
-            indent=2,
-        )
+    bundle = extract_iocs(
+        text,
+        include_private_ips=args.include_private,
+        defang_output=not args.raw,
     )
+    if args.format == "stix":
+        print(json.dumps(iocs_to_stix_bundle(bundle), indent=2))
+    else:
+        print(json.dumps(bundle.to_dict(), indent=2))
     return 0
 
 
 def _cmd_summarize_log(args: argparse.Namespace) -> int:
-    print(json.dumps(summarize_log_file(Path(args.log_file).resolve()).to_dict(), indent=2))
+    summary = summarize_log_file(Path(args.log_file).resolve())
+    if args.format == "markdown":
+        print(render_log_summary_markdown(summary))
+    else:
+        print(json.dumps(summary.to_dict(), indent=2))
     return 0
 
 
 def _cmd_timeline(args: argparse.Namespace) -> int:
-    print(
-        render_timeline_markdown(
-            load_timeline_entries([Path(p).resolve() for p in args.files]),
-            title=args.title,
-        )
-    )
+    try:
+        entries = load_timeline_entries([Path(p).resolve() for p in args.files])
+    except ValueError as exc:
+        sys.stderr.write(f"Timeline error: {exc}\n")
+        return 2
+    print(render_timeline_markdown(entries, title=args.title))
     return 0
 
 
@@ -136,17 +143,19 @@ def build_parser() -> argparse.ArgumentParser:
     pv.set_defaults(func=_cmd_validate)
     pe = sub.add_parser("triage-eml", help="Offline RFC-5322 .eml phishing triage")
     pe.add_argument("eml_file")
-    pe.add_argument("--format", choices=["text", "json"], default="text")
+    pe.add_argument("--format", choices=["text", "json", "stix"], default="text")
     pe.set_defaults(func=_cmd_triage_eml)
     pi = sub.add_parser("extract-iocs", help="Extract & defang IOCs from file or stdin (-)")
     pi.add_argument("input")
     pi.add_argument("--include-private", action="store_true")
     pi.add_argument("--raw", action="store_true")
+    pi.add_argument("--format", choices=["json", "stix"], default="json")
     pi.set_defaults(func=_cmd_extract_iocs)
     ps = sub.add_parser("summarize-log", help="Summarize JSONL/text security log")
     ps.add_argument("log_file")
+    ps.add_argument("--format", choices=["json", "markdown"], default="json")
     ps.set_defaults(func=_cmd_summarize_log)
-    pt = sub.add_parser("timeline", help="Merge JSONL logs into a Markdown timeline")
+    pt = sub.add_parser("timeline", help="Merge JSONL and evtxlens JSON logs into a Markdown timeline")
     pt.add_argument("files", nargs="+")
     pt.add_argument("--title", default="Incident Triage Timeline")
     pt.set_defaults(func=_cmd_timeline)

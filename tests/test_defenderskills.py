@@ -35,13 +35,13 @@ TRACK_COUNTS = {
     "soc-triage": 8,
     "email-defense": 6,
     "threat-hunting": 8,
-    "incident-response": 8,
+    "incident-response": 9,
     "detection-engineering": 6,
     "vuln-defense": 6,
     "osint-enrichment": 5,
     "reporting-exec": 5,
 }
-EXPECTED_TOTAL_SKILLS = 52
+EXPECTED_TOTAL_SKILLS = 53
 TOOL_NAMES = [
     "list_skills",
     "get_skill",
@@ -121,10 +121,10 @@ class TestDefenderSkills(unittest.TestCase):
             with mock.patch("defenderskills.catalog.BUNDLED_SKILLS_DIR", ROOT / "skills"):
                 code, out, err = self._cli(["validate", "--root", str(tmp)])
                 self.assertEqual((code, err), (0, ""))
-                self.assertIn("OK: validated 52 defensive skill(s)", out)
+                self.assertIn("OK: validated 53 defensive skill(s)", out)
                 code, out, err = self._cli(["doctor", "--root", str(tmp)])
                 self.assertEqual((code, err), (0, ""))
-                self.assertIn("52 discovered (0 with warnings)", out)
+                self.assertIn("53 discovered (0 with warnings)", out)
                 code, out, _ = self._cli(["list", "--root", str(tmp), "--format", "json"])
                 self.assertEqual(code, 0)
                 self.assertEqual(len(json.loads(out)), EXPECTED_TOTAL_SKILLS)
@@ -768,10 +768,10 @@ class TestDefenderSkills(unittest.TestCase):
     def test_cli_validate_doctor_and_commands(self) -> None:
         code, out, err = self._cli(["validate", "--root", str(ROOT)])
         self.assertEqual((code, err), (0, ""))
-        self.assertIn("OK: validated 52 defensive skill(s)", out)
+        self.assertIn("OK: validated 53 defensive skill(s)", out)
         code, out, err = self._cli(["doctor", "--root", str(ROOT)])
         self.assertEqual((code, err), (0, ""))
-        self.assertIn("52 discovered (0 with warnings)", out)
+        self.assertIn("53 discovered (0 with warnings)", out)
 
         code, out, _ = self._cli(["list", "--root", str(ROOT), "--format", "json"])
         self.assertEqual(code, 0)

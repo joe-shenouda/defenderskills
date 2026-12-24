@@ -69,3 +69,57 @@ def summarize_log_file(path: Path, *, max_lines: int = 50_000) -> LogSummary:
         tuple(sources.most_common(8)),
         iocs,
     )
+
+
+def render_log_summary_markdown(summary: LogSummary) -> str:
+    window = f"`{summary.time_start}` -> `{summary.time_end}`" if summary.time_start else "n/a"
+    lines = [
+        f"# Log Summary: {Path(summary.file_path).name}",
+        "",
+        f"- **Total Events:** {summary.total_events}",
+        f"- **Time Range (UTC):** {window}",
+        "",
+        "## Severity Counts",
+        "",
+        "| Severity | Count |",
+        "| :--- | ---: |",
+    ]
+    if summary.level_counts:
+        for sev, cnt in sorted(summary.level_counts.items(), key=lambda x: (-x[1], x[0])):
+            lines.append(f"| {sev} | {cnt} |")
+    else:
+        lines.append("| (none) | 0 |")
+
+    lines.extend(["", "## Top Actors", ""])
+    if summary.top_actors:
+        for actor, cnt in summary.top_actors:
+            lines.append(f"- `{actor}` ({cnt})")
+    else:
+        lines.append("- None recorded")
+
+    lines.extend(["", "## Top Sources", ""])
+    if summary.top_sources:
+        for src, cnt in summary.top_sources:
+            lines.append(f"- `{src}` ({cnt})")
+    else:
+        lines.append("- None recorded")
+
+    lines.extend(["", "## Defanged IOCs", ""])
+    ioc_items = [
+        ("IPv4", summary.iocs.ipv4),
+        ("Domains", summary.iocs.domains),
+        ("URLs", summary.iocs.urls),
+        ("Emails", summary.iocs.emails),
+        ("SHA-256", summary.iocs.sha256),
+        ("MD5", summary.iocs.md5),
+    ]
+    any_ioc = False
+    for label, vals in ioc_items:
+        if vals:
+            any_ioc = True
+            lines.append(f"- **{label}:** " + ", ".join(f"`{v}`" for v in vals))
+    if not any_ioc:
+        lines.append("- None detected")
+
+    return "\n".join(lines) + "\n"
+
