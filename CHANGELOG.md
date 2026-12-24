@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `skills/evtx-triage/SKILL.md` (53rd skill, `incident-response`) and offline `evtxlens` JSON array ingestion (`EventRecord` and `SigmaHit`) in `defenderskills timeline` and MCP `build_timeline` (#10).
+- Offline stdlib-only STIX 2.1 JSON bundle exporter (`src/defenderskills/stix.py`) wired into `defenderskills extract-iocs --format stix` and `defenderskills triage-eml --format stix` (#3).
+- Markdown report output (`defenderskills summarize-log --format markdown`) with UTC range, severity counts, top actors/sources, and defanged IOCs (#4).
+
+
 ## [0.1.3] - 2026-12-21
 
 ### Added
