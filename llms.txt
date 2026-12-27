@@ -1,0 +1,82 @@
+# DefenderSkills
+
+> Open, offline, read-only Blue-Team Agent Skill Suite (58 SOC skills) & Forensic MCP Toolkit.
+
+- Repository: https://github.com/joe-shenouda/defenderskills
+- Install: `npx skills add joe-shenouda/defenderskills` or `pipx install defenderskills`
+- Machine-readable index: `skills-index.json`
+- CLI commands: `defenderskills list`, `defenderskills matrix --mitre`, `defenderskills triage-eml`, `defenderskills extract-iocs`, `defenderskills summarize-log`, `defenderskills timeline`, `defenderskills mcp`
+
+## detection-engineering (7)
+- [ai-agent-prompt-injection-triage](skills/ai-agent-prompt-injection-triage/SKILL.md): Triage prompt-injection, tool-hijacking, and indirect data-exfiltration attempts against AI agents. [AML.T0051 T1567]
+- [alert-dedup](skills/alert-dedup/SKILL.md): Design and verify alert deduplication logic using event entities, time windows, and escalation-safe grouping rules.
+- [coverage-gap-audit](skills/coverage-gap-audit/SKILL.md): Map supplied detections to a defensive framework and identify visibility gaps, overlaps, and priority fixes.
+- [detection-rule-review](skills/detection-rule-review/SKILL.md): Review a detection rule for logic quality, false-positive risk, performance, and clear documentation before deployment. [T1562]
+- [detection-test-plan](skills/detection-test-plan/SKILL.md): Create a safe detection validation plan with synthetic or historical test cases and explicit success criteria.
+- [noise-tuning](skills/noise-tuning/SKILL.md): Reduce alert noise by analyzing supplied alert volumes and proposing evidence-based tuning with measured tradeoffs.
+- [sigma-rule-drafting](skills/sigma-rule-drafting/SKILL.md): Draft vendor-neutral Sigma-style detection logic with clear metadata, ATT&CK mapping, and test guidance. [T1562]
+
+## email-defense (6)
+- [attachment-triage](skills/attachment-triage/SKILL.md): Offline attachment risk review using filename, type, size, hash, and structural clues without opening or executing files. [T1566.001 T1204]
+- [bec-header-check](skills/bec-header-check/SKILL.md): Business email compromise header review focused on sender alignment, reply-to divergence, and display-name deception. [T1566.002]
+- [dmarc-audit](skills/dmarc-audit/SKILL.md): Review supplied DMARC, SPF, and DKIM records for alignment gaps, policy weakness, and spoofing exposure. [T1566]
+- [email-gateway-quarantine-review](skills/email-gateway-quarantine-review/SKILL.md): Review email gateway quarantine decisions from exported metadata to recommend release, keep, or escalate. [T1566]
+- [phishing-forensics](skills/phishing-forensics/SKILL.md): Offline .eml phishing header, authentication (SPF/DKIM/DMARC), attachment hash, and defanged URL triage workflow. [T1566]
+- [url-reputation-prep](skills/url-reputation-prep/SKILL.md): Prepare defanged URL evidence and a consistent offline checklist for an authorized reputation review without fetching links. [T1566.002]
+
+## incident-response (11)
+- [cloud-iam-compromise](skills/cloud-iam-compromise/SKILL.md): Triage suspected AWS, Azure, or GCP IAM key misuse, role chaining, and privilege escalation offline. [T1078.004 T1098]
+- [containment-checklist](skills/containment-checklist/SKILL.md): Build a prioritized, reversible containment checklist with dependencies and explicit approval gates for incident responders.
+- [credential-compromise-response](skills/credential-compromise-response/SKILL.md): Read-only response workflow for suspected credential compromise covering scope, session risk, and reset planning. [T1078 T1110]
+- [evidence-preservation-plan](skills/evidence-preservation-plan/SKILL.md): Plan evidence preservation with source, owner, integrity method, retention, and chain-of-custody fields.
+- [evtx-triage](skills/evtx-triage/SKILL.md): Triage exported Windows EVTX JSON and Sigma hits from evtxlens into defanged UTC incident timelines offline. [T1059 T1070.001]
+- [incident-timeline](skills/incident-timeline/SKILL.md): Merge multiple local JSONL forensic exports into a chronological UTC incident timeline and executive brief.
+- [postmortem-draft](skills/postmortem-draft/SKILL.md): Blameless postmortem draft covering impact, timeline, what went well, gaps, and tracked corrective actions.
+- [ransomware-containment](skills/ransomware-containment/SKILL.md): Structured ransomware containment verification plan covering identity, backups, and network isolation. [T1486 T1490]
+- [ransomware-first-hour](skills/ransomware-first-hour/SKILL.md): First-hour ransomware triage checklist focused on safety, scope, evidence, and approved containment decisions. [T1486]
+- [recovery-validation-plan](skills/recovery-validation-plan/SKILL.md): Define evidence-based validation checks for restoring systems and identities safely after containment.
+- [root-cause-brief](skills/root-cause-brief/SKILL.md): Structured root-cause brief separating trigger, contributing conditions, detection gaps, and corrective actions.
+
+## osint-enrichment (5)
+- [domain-age-triage](skills/domain-age-triage/SKILL.md): Assess domain-age and registration red flags from analyst-supplied records without performing DNS or WHOIS lookups. [T1583.001]
+- [evidence-packaging](skills/evidence-packaging/SKILL.md): Assemble a portable evidence package with hashes, source notes, defanged indicators, and clear handling labels.
+- [infra-pivoting](skills/infra-pivoting/SKILL.md): Pivot across supplied indicators to find shared infrastructure and campaign relationships without active lookups. [T1071]
+- [ioc-enrichment-prep](skills/ioc-enrichment-prep/SKILL.md): Prepare a normalized, defanged indicator package and offline enrichment checklist for authorized analysts.
+- [threat-report-triage](skills/threat-report-triage/SKILL.md): Convert a supplied threat intelligence report into defensive actions, detection ideas, and relevant indicators.
+
+## reporting-exec (5)
+- [compliance-evidence-pack](skills/compliance-evidence-pack/SKILL.md): Map supplied incident evidence and response actions to control or reporting requirements for reviewer sign-off.
+- [exec-incident-brief](skills/exec-incident-brief/SKILL.md): Draft a concise executive incident brief covering impact, status, decisions needed, and next update timing.
+- [handoff-shift-notes](skills/handoff-shift-notes/SKILL.md): Create concise shift-handoff notes covering active incidents, pending actions, risks, and open questions.
+- [lessons-learned-summary](skills/lessons-learned-summary/SKILL.md): Distill recurring lessons from supplied incidents and exercises into practical improvements with owners and measures.
+- [risk-register-update](skills/risk-register-update/SKILL.md): Draft risk register updates with cause, impact, likelihood, controls, owner, and review date from supplied findings.
+
+## soc-triage (9)
+- [alert-enrichment-plan](skills/alert-enrichment-plan/SKILL.md): Offline enrichment plan that lists local context and approved lookups needed to evaluate an alert without making network calls.
+- [alert-triage](skills/alert-triage/SKILL.md): Structured SOC alert triage workflow for classifying severity, validating scope, and recommending safe containment steps.
+- [analyst-queue-triage](skills/analyst-queue-triage/SKILL.md): Triage an analyst queue by prioritizing alerts using severity, age, asset exposure, and duplication while keeping decisions explainable.
+- [escalation-brief](skills/escalation-brief/SKILL.md): Concise escalation brief that packages scope, evidence, impact, and explicit asks for the next-tier analyst or commander.
+- [false-positive-review](skills/false-positive-review/SKILL.md): Read-only review of a suspected false positive by comparing alert logic, asset context, and local evidence before closure.
+- [incident-declaration-check](skills/incident-declaration-check/SKILL.md): Check whether available facts meet incident declaration criteria and record the evidence for or against activation.
+- [multi-source-alert-correlation](skills/multi-source-alert-correlation/SKILL.md): Correlate related alerts across local sources by shared entities and time windows to distinguish one incident from separate events.
+- [saas-oauth-abuse](skills/saas-oauth-abuse/SKILL.md): Triage illicit OAuth consent grants, rogue app registrations, and token replay in SaaS tenants. [T1528 T1098.001]
+- [severity-scoring](skills/severity-scoring/SKILL.md): Transparent severity scoring for an incident using asset criticality, data sensitivity, spread, and confidence.
+
+## threat-hunting (9)
+- [auth-anomaly-hunt](skills/auth-anomaly-hunt/SKILL.md): Hunt authentication logs for impossible travel, spray patterns, MFA anomalies, and unusual service-account activity. [T1078 T1110.003]
+- [cloud-audit-review](skills/cloud-audit-review/SKILL.md): Read-only cloud audit log review for privilege changes, key creation, logging gaps, and unusual control-plane activity. [T1580 T1078.004]
+- [egress-beacon-triage](skills/egress-beacon-triage/SKILL.md): Evaluate suspected command-and-control beaconing from local proxy or flow logs using interval and volume patterns. [T1071 T1041]
+- [ioc-sweep-plan](skills/ioc-sweep-plan/SKILL.md): Plan a read-only indicator sweep across supplied log sources and prioritize matches by confidence and asset impact.
+- [lateral-movement-hunt](skills/lateral-movement-hunt/SKILL.md): Hunt for lateral movement using remote logon, admin share, remote execution, and credential reuse evidence. [T1021 T1570]
+- [log-hunting](skills/log-hunting/SKILL.md): Read-only hunting workflow across local JSONL and text logs to identify anomalous actors, error spikes, and network indicators. [T1087]
+- [lotl-powershell-wmi](skills/lotl-powershell-wmi/SKILL.md): Hunt Living-off-the-Land PowerShell, WMI, and LOLBins execution chains in exported endpoint logs. [T1059.001 T1047 T1218]
+- [persistence-hunt](skills/persistence-hunt/SKILL.md): Hunt local evidence for persistence mechanisms across startup items, scheduled tasks, services, and account changes. [T1053 T1547]
+- [process-lineage-review](skills/process-lineage-review/SKILL.md): Review process ancestry and command-line evidence for suspicious execution chains without running any command. [T1059]
+
+## vuln-defense (6)
+- [config-hardening](skills/config-hardening/SKILL.md): Review supplied configuration exports against hardening baselines and propose prioritized, reversible changes.
+- [cve-impact-triage](skills/cve-impact-triage/SKILL.md): Triage a CVE against a supplied asset and software inventory to assess exposure, urgency, and evidence gaps. [T1190]
+- [exposed-service-review](skills/exposed-service-review/SKILL.md): Assess supplied external attack-surface inventory for risky exposed services, weak ownership, and data gaps. [T1190]
+- [patch-verification](skills/patch-verification/SKILL.md): Verify whether supplied patch evidence proves remediation across affected assets and identify unverified gaps.
+- [sbom-risk-review](skills/sbom-risk-review/SKILL.md): Review a supplied SBOM for risky components, abandoned packages, known-vulnerability exposure, and dependency concentration. [T1195]
+- [vulnerability-exception-review](skills/vulnerability-exception-review/SKILL.md): Evaluate a vulnerability exception request for scope, compensating controls, expiry, and residual risk.

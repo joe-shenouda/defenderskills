@@ -126,6 +126,35 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return 1 if warns else 0
 
 
+from defenderskills.matrix import (
+    build_mitre_matrix,
+    render_attack_navigator_layer,
+    render_matrix_markdown,
+    write_discovery_index,
+)
+
+
+def _cmd_matrix(args: argparse.Namespace) -> int:
+    skills = discover_skills(resolve_skills_root(Path(args.root).resolve()))
+    matrix = build_mitre_matrix(skills)
+    if args.format == "json":
+        print(json.dumps(matrix, indent=2))
+    elif args.format == "navigator":
+        print(json.dumps(render_attack_navigator_layer(matrix), indent=2))
+    else:
+        print(render_matrix_markdown(matrix), end="")
+    return 0
+
+
+def _cmd_export_index(args: argparse.Namespace) -> int:
+    root = Path(args.root).resolve()
+    skills = discover_skills(resolve_skills_root(root))
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else root
+    llms_p, idx_p = write_discovery_index(skills, out_dir)
+    print(f"Wrote {len(skills)} skills to {llms_p.name} and {idx_p.name}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="defenderskills",
@@ -141,6 +170,15 @@ def build_parser() -> argparse.ArgumentParser:
     pv = sub.add_parser("validate", help="Validate SKILL.md specs & zero-network gate")
     pv.add_argument("--root", default=".")
     pv.set_defaults(func=_cmd_validate)
+    pmx = sub.add_parser("matrix", help="Render MITRE ATT&CK & ATLAS coverage matrix or Navigator layer")
+    pmx.add_argument("--root", default=".")
+    pmx.add_argument("--mitre", action="store_true", help="Include MITRE ATT&CK & ATLAS technique mappings")
+    pmx.add_argument("--format", choices=["markdown", "json", "navigator"], default="markdown")
+    pmx.set_defaults(func=_cmd_matrix)
+    pex = sub.add_parser("export-index", help="Generate llms.txt and skills-index.json for AI-agent discovery")
+    pex.add_argument("--root", default=".")
+    pex.add_argument("--out-dir", default=None)
+    pex.set_defaults(func=_cmd_export_index)
     pe = sub.add_parser("triage-eml", help="Offline RFC-5322 .eml phishing triage")
     pe.add_argument("eml_file")
     pe.add_argument("--format", choices=["text", "json", "stix"], default="text")
