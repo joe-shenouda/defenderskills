@@ -7,13 +7,13 @@
 **53 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/defenderskills.svg)](https://pypi.org/project/defenderskills/)
+[![PyPI](https://badgen.net/pypi/v/defenderskills?color=007ec6)](https://pypi.org/project/defenderskills/)
 [![M8ven Score](https://m8ven.ai/badge/mcp/joe-shenouda/defenderskills)](https://m8ven.ai/mcp/joe-shenouda/defenderskills?s=readme)
 [![defenderskills MCP server](https://mcprush.com/badge/defenderskills-mcp/compact.svg)](https://mcprush.com/to/defenderskills-mcp?ref=badge)
 [![Privacy policy](https://img.shields.io/badge/privacy-policy-0d8f7d.svg)](PRIVACY.md)
-[![Project page](https://img.shields.io/badge/project-shenouda.nl%2Fdefenderskills-0d8f7d.svg)](https://www.shenouda.nl/defenderskills/)
+[![Project page](https://badgen.net/badge/project/shenouda.nl%2Fdefenderskills/0d8f7d)](https://www.shenouda.nl/defenderskills/)
 [![CI](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-shenouda/defenderskills/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/defenderskills/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/defenderskills)
+[![OpenSSF Scorecard](https://raw.githubusercontent.com/joe-shenouda/joe-shenouda/main/assets/badges/scorecard-defenderskills.svg)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/defenderskills)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Zero dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](#quick-start)
 
