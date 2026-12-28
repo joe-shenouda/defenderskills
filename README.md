@@ -222,11 +222,11 @@ defenderskills/
 
 ## Roadmap
 
-- **v0.1.3 (current):** dedicated project page at [shenouda.nl/defenderskills](https://www.shenouda.nl/defenderskills/), `[project.urls] Homepage` moved to that page, and PyPI metadata aligned with the project page.
+- **v0.1.3:** dedicated project page at [shenouda.nl/defenderskills](https://www.shenouda.nl/defenderskills/), `[project.urls] Homepage` moved to that page, and PyPI metadata aligned with the project page.
 - **v0.1.2:** explicit MCP tool annotations on all six tools (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and a clean tag-driven PyPI release.
 - **v0.1.1:** 52-skill 8-track catalog, `list --category` filtering, self-contained wheels for `pipx`/`uvx`, live PyPI OIDC trusted publishing, and launch-ready README.
 - **v0.1.0:** initial 52-skill 8-track catalog, read-only CLI, 6-tool MCP server, validator, scaffolder, fixtures, expanded tests, and CI.
-- **Unreleased — evtx-triage, STIX 2.1 and Markdown reports:** 53rd skill `evtx-triage` with offline `evtxlens` JSON ingestion in `defenderskills timeline` and MCP `build_timeline` (#10), STIX 2.1 bundles via `extract-iocs --format stix` and `triage-eml --format stix` (#3), and `summarize-log --format markdown` reports with UTC range, severity counts, top actors and defanged IOCs (#4).
+- **v0.2.0 (current):** 53rd skill `evtx-triage` with offline `evtxlens` JSON ingestion in `defenderskills timeline` and MCP `build_timeline` (#10), STIX 2.1 bundles via `extract-iocs --format stix` and `triage-eml --format stix` (#3), and `summarize-log --format markdown` reports with UTC range, severity counts, top actors and defanged IOCs (#4).
 - **Next — read-only PCAP bridge:** optional local connector for offline packet-summary exports.
 
 ## Contributing

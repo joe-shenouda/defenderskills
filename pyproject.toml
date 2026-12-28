@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "defenderskills"
-version = "0.1.3"
+version = "0.2.0"
 description = "Defensive Blue-Team & DFIR Agent Skill suite plus read-only offline forensic CLI and stdio MCP server."
 readme = "README.md"
 requires-python = ">=3.10"
