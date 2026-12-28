@@ -17,7 +17,9 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Zero dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](#quick-start)
 
-![defenderskills validating 53 skills, triaging a phishing email, extracting defanged IOCs and building a UTC timeline](docs/assets/demo.gif)
+![defenderskills MITRE ATT&CK and ATLAS coverage matrix with 58 skills, 8 tracks and the discovery index output](docs/assets/screenshot.png)
+
+![defenderskills terminal demo: validating 58 skills, rendering the MITRE coverage matrix, exporting a Navigator layer and writing llms.txt](docs/assets/demo.gif)
 
 </div>
 
