@@ -81,11 +81,13 @@ For development from a checkout, see [Development](#development).
 | :--- | :--- |
 | `defenderskills list [--root .] [--category TRACK] [--format text\|json]` | List skills with category and startup-token estimate. Filter by one track (e.g. `--category soc-triage`) in text or JSON. An unknown category lists valid tracks and exits with status 2. |
 | `defenderskills validate [--root .]` | Validate frontmatter, token budget, naming, and zero-network rules for skill scripts. |
+| `defenderskills matrix [--mitre] [--format markdown\|json\|navigator]` | Render the MITRE ATT&CK & ATLAS coverage matrix or export an ATT&CK Navigator v4.5 layer JSON. |
+| `defenderskills export-index [--root .] [--out-dir DIR]` | Generate `llms.txt` and `skills-index.json` for AI-agent and crawler discovery. |
 | `defenderskills doctor [--root .]` | Print root, skill count, and warning count; exits non-zero on warnings. |
-| `defenderskills triage-eml <file.eml> [--format text\|json]` | Offline header/auth/attachment/IOC triage and risk verdict. |
-| `defenderskills extract-iocs <file\|-> [--include-private] [--raw]` | Extract and defang IPv4s, domains, URLs, emails, SHA-256, and MD5. |
-| `defenderskills summarize-log <log.jsonl>` | JSON summary of time bounds, severity counts, top actors/sources, and IOCs. |
-| `defenderskills timeline <file...> [--title "..."]` | Merge JSONL logs into a UTC-normalized Markdown timeline. |
+| `defenderskills triage-eml <file.eml> [--format text\|json\|stix]` | Offline header/auth/attachment/IOC triage and risk verdict (or STIX 2.1 bundle). |
+| `defenderskills extract-iocs <file\|-> [--include-private] [--raw] [--format json\|stix]` | Extract and defang IPv4s, domains, URLs, emails, SHA-256, and MD5. |
+| `defenderskills summarize-log <log.jsonl> [--format json\|markdown]` | JSON or Markdown summary of time bounds, severity counts, top actors/sources, and IOCs. |
+| `defenderskills timeline <file...> [--title "..."]` | Merge JSONL and `evtxlens` JSON logs into a UTC-normalized Markdown timeline. |
 | `defenderskills mcp [--root .]` | Run the read-only JSON-RPC 2.0 stdio MCP server. |
 
 ### Examples
@@ -93,6 +95,8 @@ For development from a checkout, see [Development](#development).
 From a repository checkout (replace the fixture paths with your own files when installed via pipx or uvx):
 
 ```bash
+defenderskills matrix --mitre
+defenderskills matrix --mitre --format navigator > defenderskills-navigator.json
 defenderskills triage-eml fixtures/sample_phish.eml
 defenderskills triage-eml fixtures/sample_phish.eml --format json
 defenderskills summarize-log fixtures/sample_events.jsonl
@@ -109,20 +113,20 @@ Verdict: HIGH_RISK (risk 100/100) | Subject: Action Required: Verify Payroll Det
   ...
 ```
 
-## Skill catalog (53 skills, 8 tracks)
+## Skill catalog (58 skills, 8 tracks)
 
 | Track | Count | Skills |
 | :--- | :---: | :--- |
-| **soc-triage** | 8 | `alert-triage`, `false-positive-review`, `severity-scoring`, `escalation-brief`, `alert-enrichment-plan`, `multi-source-alert-correlation`, `analyst-queue-triage`, `incident-declaration-check` |
+| **soc-triage** | 9 | `alert-triage`, `false-positive-review`, `severity-scoring`, `escalation-brief`, `alert-enrichment-plan`, `multi-source-alert-correlation`, `analyst-queue-triage`, `incident-declaration-check`, `saas-oauth-abuse` |
 | **email-defense** | 6 | `phishing-forensics`, `bec-header-check`, `attachment-triage`, `dmarc-audit`, `url-reputation-prep`, `email-gateway-quarantine-review` |
-| **threat-hunting** | 8 | `log-hunting`, `auth-anomaly-hunt`, `egress-beacon-triage`, `cloud-audit-review`, `persistence-hunt`, `lateral-movement-hunt`, `process-lineage-review`, `ioc-sweep-plan` |
-| **incident-response** | 9 | `incident-timeline`, `containment-checklist`, `root-cause-brief`, `postmortem-draft`, `evidence-preservation-plan`, `ransomware-first-hour`, `credential-compromise-response`, `recovery-validation-plan`, `evtx-triage` |
-| **detection-engineering** | 6 | `detection-rule-review`, `noise-tuning`, `coverage-gap-audit`, `alert-dedup`, `sigma-rule-drafting`, `detection-test-plan` |
+| **threat-hunting** | 9 | `log-hunting`, `auth-anomaly-hunt`, `egress-beacon-triage`, `cloud-audit-review`, `persistence-hunt`, `lateral-movement-hunt`, `process-lineage-review`, `ioc-sweep-plan`, `lotl-powershell-wmi` |
+| **incident-response** | 11 | `incident-timeline`, `containment-checklist`, `root-cause-brief`, `postmortem-draft`, `evidence-preservation-plan`, `ransomware-first-hour`, `ransomware-containment`, `credential-compromise-response`, `recovery-validation-plan`, `evtx-triage`, `cloud-iam-compromise` |
+| **detection-engineering** | 7 | `detection-rule-review`, `noise-tuning`, `coverage-gap-audit`, `alert-dedup`, `sigma-rule-drafting`, `detection-test-plan`, `ai-agent-prompt-injection-triage` |
 | **vuln-defense** | 6 | `cve-impact-triage`, `patch-verification`, `sbom-risk-review`, `config-hardening`, `exposed-service-review`, `vulnerability-exception-review` |
 | **osint-enrichment** | 5 | `ioc-enrichment-prep`, `domain-age-triage`, `infra-pivoting`, `evidence-packaging`, `threat-report-triage` |
 | **reporting-exec** | 5 | `exec-incident-brief`, `handoff-shift-notes`, `compliance-evidence-pack`, `risk-register-update`, `lessons-learned-summary` |
 
-Every skill is a short, read-only playbook with a distinct workflow and output contract. Skills reference the deterministic tools where they apply and require explicit human approval for containment, account actions, blocking, or external communication.
+Every skill is a short, read-only playbook with a distinct workflow and output contract. Skills reference the deterministic tools where they apply and require explicit human approval for containment, account actions, blocking, or external communication. AI agents and crawlers can also discover the full catalog via [`llms.txt`](llms.txt) and [`skills-index.json`](skills-index.json).
 
 ## MCP server
 
