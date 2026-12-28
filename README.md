@@ -4,7 +4,7 @@
 
 **Turn Claude Code, Codex, and Cursor into a read-only SOC & DFIR analyst — 100% offline, defanged by default, zero cloud evidence leaks.**
 
-**53 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
+**58 defensive blue-team and DFIR Agent Skills with a read-only offline forensic CLI and 6-tool stdio MCP server.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PyPI](https://badgen.net/pypi/v/defenderskills?color=007ec6)](https://pypi.org/project/defenderskills/)
@@ -27,7 +27,7 @@
 
 A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, strictly read-only Python forensic CLI and a 6-tool JSON-RPC 2.0 stdio MCP server. It helps SOC analysts and incident responders triage alerts, inspect suspicious emails offline, extract and defang IOCs, summarize logs, and build chronological UTC incident timelines without letting a language model guess at deterministic facts.
 
-## 53 skills across 8 tracks
+## 58 skills across 8 tracks
 
 | # | Track | Skills | What it covers |
 | :---: | :--- | :---: | :--- |
@@ -39,11 +39,11 @@ A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, 
 | 6 | **Vulnerability Defense** (`vuln-defense`) | 6 | CVE impact, patch verification, SBOM risk, hardening, exposed services, exceptions |
 | 7 | **OSINT Enrichment** (`osint-enrichment`) | 5 | IOC prep, domain age, infrastructure pivoting, evidence packaging, threat report triage |
 | 8 | **Reporting & Executive** (`reporting-exec`) | 5 | Executive briefs, shift handoffs, compliance evidence, risk register, lessons learned |
-| | **Total** | **53** | **8 defensive tracks, 100% read-only and offline** |
+| | **Total** | **58** | **8 defensive tracks, 100% read-only and offline** |
 
 ## What ships
 
-- **53 validated skills across 8 defensive tracks** (including the full 50+ catalog expansion originally planned for a later release).
+- **58 validated skills across 8 defensive tracks** (including the full 50+ catalog expansion originally planned for a later release).
 - **Progressive-disclosure skill layout:** every `skills/<name>/SKILL.md` keeps its YAML frontmatter at 260 characters or fewer, so a large catalog can coexist without flooding the model context window.
 - **Deterministic forensic helpers:** offline RFC-5322 `.eml` triage, IOC extraction/defanging, JSONL and plaintext log summaries, and UTC-normalized Markdown timelines.
 - **Read-only MCP server:** six workspace-jailed tools over JSON-RPC 2.0 stdio.
@@ -54,7 +54,7 @@ A defensive blue-team and DFIR Agent Skill suite paired with a zero-dependency, 
 
 ### Agent Skills
 
-Install the 53-skill catalog into Claude Code, Codex, Cursor, or any compatible Agent Skills client:
+Install the 58-skill catalog into Claude Code, Codex, Cursor, or any compatible Agent Skills client:
 
 ```bash
 npx skills add joe-shenouda/defenderskills
@@ -68,7 +68,7 @@ pipx install defenderskills
 uvx defenderskills --help
 ```
 
-Requires Python 3.10 or newer. No third-party runtime dependencies. Wheels bundle the complete 53-skill catalog, so `defenderskills validate`, `defenderskills doctor`, and the MCP `list_skills`/`get_skill` tools work from any directory; pass `--root` to analyze evidence in a specific workspace.
+Requires Python 3.10 or newer. No third-party runtime dependencies. Wheels bundle the complete 58-skill catalog, so `defenderskills validate`, `defenderskills doctor`, and the MCP `list_skills`/`get_skill` tools work from any directory; pass `--root` to analyze evidence in a specific workspace.
 
 ```bash
 defenderskills doctor
@@ -206,7 +206,7 @@ defenderskills/
 │   ├── CODEOWNERS
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── ISSUE_TEMPLATE/
-├── skills/<track-skill>/SKILL.md        # 53 skills across 8 tracks
+├── skills/<track-skill>/SKILL.md        # 58 skills across 8 tracks
 ├── scripts/scaffold_skill.py
 ├── fixtures/
 │   ├── sample_phish.eml
