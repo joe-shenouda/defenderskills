@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DYDFW7EL6L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DYDFW7EL6L');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>defenderskills — 58 SOC &amp; DFIR Skills, MITRE Matrix &amp; MCP</title>
+<meta name="description" content="Read-only blue-team and DFIR toolkit with 58 agent skills and a MITRE ATT&amp;CK matrix, an offline CLI and 6 MCP tools. Navigator v4.5 layer &amp; llms.txt index.">
+<meta name="author" content="Joseph Shenouda">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.shenouda.nl/defenderskills/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joseph Shenouda">
+<meta property="og:title" content="defenderskills — 58 SOC &amp; DFIR Skills, MITRE Matrix &amp; MCP">
+<meta property="og:description" content="Read-only blue-team and DFIR toolkit with 58 agent skills and a MITRE ATT&amp;CK matrix, an offline CLI and 6 MCP tools.">
+<meta property="og:url" content="https://www.shenouda.nl/defenderskills/">
+<meta property="og:image" content="https://www.shenouda.nl/og/v2/defenderskills.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="defenderskills: 58 skills, 8 tracks, MITRE ATT&CK/ATLAS matrix, 6 MCP tools, 0 runtime dependencies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="defenderskills — 58 SOC &amp; DFIR Skills, MITRE Matrix &amp; MCP">
+<meta name="twitter:description" content="Read-only blue-team and DFIR toolkit with 58 agent skills and a MITRE ATT&amp;CK matrix, an offline CLI and 6 MCP tools.">
+<meta name="twitter:image" content="https://www.shenouda.nl/og/v2/defenderskills.png?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "defenderskills", "alternateName": "defenderskills CLI and MCP server", "url": "https://www.shenouda.nl/defenderskills/", "description": "Read-only blue-team and DFIR toolkit with 58 agent skills and a MITRE ATT&CK matrix, an offline CLI and 6 MCP tools. Navigator v4.5 layer & llms.txt index.", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows, macOS, Linux", "inLanguage": "en", "softwareVersion": "0.1.3", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://github.com/joe-shenouda/defenderskills", "https://pypi.org/project/defenderskills/", "https://m8ven.ai/mcp/joe-shenouda/defenderskills"], "author": {"@type": "Person", "name": "Joseph Shenouda", "url": "https://www.shenouda.nl/"}, "publisher": {"@type": "Person", "name": "Joseph Shenouda", "url": "https://www.shenouda.nl/"}}</script>
+<style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/wght/normal.woff2) format('woff2');font-display:swap;}
+:root{
+  --navy:#07111f; --navy-2:#0c1a2b; --ink:#102033; --body:#46566b; --muted:#718095;
+  --line:#dfe6ed; --soft:#f5f8fa; --soft-2:#edf5f4; --white:#fff;
+  --teal:#0d8f7d; --teal-2:#28c7a9; --teal-pale:#e8f8f5;
+  --shadow:0 24px 70px rgba(7,17,31,.12); --shadow-sm:0 10px 32px rgba(7,17,31,.08);
+  --radius:22px; --radius-sm:14px;
+  --sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --display:'Manrope','DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+img,svg{max-width:100%}
+.hero-grid>*,.split>*{min-width:0}
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;letter-spacing:-.01em;font-family:var(--display)}
+.brand-mark{display:inline-flex;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--teal-2));align-items:center;justify-content:center;color:#04110f;font-weight:800;font-size:12px}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
+.nav-links a{color:#c8d6e4}
+.nav-links a:hover{color:#fff;text-decoration:none}
+.hero{background:radial-gradient(1100px 480px at 78% -8%,rgba(40,199,169,.25),transparent 62%),radial-gradient(800px 400px at 0% 100%,rgba(13,143,125,.22),transparent 60%),var(--navy);color:#fff;padding:76px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-2);font-weight:700;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:13px;color:#d9e8f2;margin:0 8px 8px 0}
+h1{font-family:var(--display);font-size:clamp(38px,5.4vw,60px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+h1 span{color:var(--teal-2)}
+.lede{font-size:18px;color:#c4d4e2;max-width:58ch;margin:0 0 24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .12s ease,background .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#04110f}
+.btn-ghost{border-color:rgba(255,255,255,.24);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-note{font-size:13px;color:#8ea6ba;margin:0}
+.terminal{background:#050d18;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;font-family:var(--mono);font-size:13px;line-height:1.7}
+.terminal-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+.dot{width:10px;height:10px;border-radius:50%;background:#3a4a5c}
+.dot:nth-child(1){background:#ff5f57}.dot:nth-child(2){background:#febc2e}.dot:nth-child(3){background:#28c840}
+.terminal-title{margin-left:8px;color:#8195a8;font-size:12px}
+.terminal-body{padding:16px 18px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e5ef}
+.prompt{color:var(--teal-2)}
+.cmd{color:#fff}
+.block{color:#ff8b7f}
+.allow{color:#6ee7b7}
+.high{color:#fcd34d}
+.muted{color:#8195a8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.stat strong{display:block;font-family:var(--display);font-size:26px;line-height:1.1;color:#fff}
+.stat span{font-size:13px;color:#9fb4c7}
+main section{padding:70px 0;border-bottom:1px solid var(--line)}
+main section:last-of-type{border-bottom:0}
+.section-head{max-width:72ch;margin-bottom:30px}
+.kicker{color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-bottom:8px}
+h2{font-family:var(--display);font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;color:var(--navy)}
+h3{font-family:var(--display);font-size:20px;line-height:1.25;margin:0 0 8px;color:var(--navy)}
+p{margin:0 0 14px;color:var(--body)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.card.soft{background:var(--soft)}
+.card p:last-child{margin-bottom:0}
+.icon{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--teal-pale);color:var(--teal);font-size:18px;font-weight:800;margin-bottom:14px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--teal-pale);color:#0a6b5e;font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-bottom:10px}
+.codebox{background:var(--navy);color:#d7e5ef;border-radius:18px;padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;box-shadow:var(--shadow)}
+.codebox .c{color:#7f96aa}.codebox .g{color:#6ee7b7}.codebox .y{color:#fcd34d}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-family:var(--display);color:var(--navy);font-size:13px;letter-spacing:.01em}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:.92em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#0b3b36}
+td code,th code{white-space:nowrap}
+.table-wrap{width:100%;overflow-x:auto;border-radius:16px}
+.demo{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%;display:block;background:var(--navy)}
+.split{display:grid;grid-template-columns:1fr .95fr;gap:34px;align-items:center}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checklist li{display:flex;gap:11px;align-items:flex-start;color:var(--body)}
+.checklist .tick{flex:0 0 22px;height:22px;border-radius:50%;background:var(--teal-pale);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:2px}
+.callout{background:linear-gradient(135deg,#07111f,#0c2630);color:#d7e5ef;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.callout h2{color:#fff;font-size:28px}
+.callout p{color:#b6cad9}
+.callout .btn-primary{margin-top:6px}
+footer{background:var(--navy);color:#9fb4c7;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:#cfe0ec}
+footer a:hover{color:#fff}
+@media(max-width:900px){.hero-grid,.split{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.nav-links{display:none}.hero{padding:54px 0 46px}main section{padding:52px 0}}
+
+/* --- Image showcase (2026-12-30) --- */
+.shot-frame { position: relative; border-radius: 22px; padding: 10px; background: linear-gradient(135deg, var(--teal-2,#28c7a9), rgba(104,160,255,.42) 42%, rgba(255,255,255,.12) 78%, var(--teal-2,#28c7a9)); box-shadow: 0 36px 90px rgba(7,17,31,.35), 0 0 0 1px rgba(255,255,255,.06); margin: 34px 0 0; }
+.shot-inner { border-radius: 14px; overflow: hidden; background: #050d18; border: 1px solid rgba(255,255,255,.08); }
+.shot-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: linear-gradient(180deg,#0f2033,#0a1625); border-bottom: 1px solid rgba(255,255,255,.07); }
+.shot-bar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: #ff5f57; flex: 0 0 auto; }
+.shot-bar i:nth-child(2) { background: #febc2e; }
+.shot-bar i:nth-child(3) { background: #28c840; }
+.shot-url { margin-left: 10px; flex: 1; min-width: 0; font: 600 11.5px/1 var(--mono, monospace); color: #9fb4c7; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: 6px 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot-frame img { display: block; width: 100%; height: auto; margin: 0; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #050d18 !important; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.shot-frame:hover img { transform: scale(1.015); }
+@media (max-width: 900px) { .shot-frame { padding: 7px; border-radius: 17px; } .shot-bar { padding: 8px 10px; } .shot-url { font-size: 10.5px; padding: 5px 10px; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://www.shenouda.nl/defenderskills/">
+      <span class="brand-mark">DS</span>
+      <span>defenderskills</span>
+    </a>
+    <div class="nav-links">
+      <a href="#why">Why</a>
+      <a href="#skills">58 skills</a>
+      <a href="#mitre">MITRE matrix</a>
+      <a href="#cli">CLI</a>
+      <a href="#mcp-tools">MCP tools</a>
+      <a href="#safety">Safety</a>
+      <a href="#quick-start">Quick start</a>
+      <a href="https://github.com/joe-shenouda/defenderskills" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Blue-team &amp; DFIR agent toolkit</div>
+        <h1>defenderskills<br><span>Read-only SOC &amp; DFIR analyst.</span></h1>
+        <p class="lede">Turn Claude Code, OpenAI Codex CLI, and Cursor into a read-only SOC &amp; DFIR analyst &mdash; 58 skills, an offline forensic CLI, a MITRE ATT&amp;CK/ATLAS coverage matrix and a read-only MCP server. 100% offline, defanged by default, zero cloud evidence leaks.</p>
+        <div>
+          <span class="pill">Open source &middot; MIT</span>
+          <span class="pill">58 skills &middot; 8 tracks</span>
+          <span class="pill">MITRE ATT&amp;CK/ATLAS matrix</span>
+          <span class="pill">Zero runtime dependencies</span>
+          <span class="pill">Python 3.10+</span>
+          <span class="pill">Read-only MCP annotations</span>
+        </div>
+        <div class="hero-actions" style="margin-top:20px">
+          <a class="btn btn-primary" href="https://github.com/joe-shenouda/defenderskills" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://pypi.org/project/defenderskills/" target="_blank" rel="noopener">Install from PyPI</a>
+          <a class="btn btn-ghost" href="#skills">Explore 58 skills</a>
+        </div>
+        <p class="hero-note">Built and maintained by Joseph Shenouda. Source of record: github.com/joe-shenouda/defenderskills</p>
+      </div>
+      <div class="terminal" aria-label="Terminal demo">
+        <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">defenderskills &middot; offline triage</span></div>
+        <div class="terminal-body"><span class="prompt">$</span> <span class="cmd">npx skills add joe-shenouda/defenderskills</span>
+<span class="muted"># installs 58 defensive playbooks into your agent</span>
+
+<span class="prompt">$</span> <span class="cmd">defenderskills validate --root .</span>
+<span class="allow">OK: validated 58 defensive skill(s) (zero spec/network warnings).</span>
+
+<span class="prompt">$</span> <span class="cmd">defenderskills matrix --mitre</span>
+## DefenderSkills MITRE ATT&amp;CK &amp; ATLAS Coverage Matrix (v0.1.3)
+Catalog: 58 defensive skills · 28 directly mapped to 32 MITRE techniques
+<span class="allow">Tactic Coverage: 12/12 (100.0%)</span>
+
+<span class="prompt">$</span> <span class="cmd">defenderskills triage-eml invoice.eml</span>
+<span class="block">Verdict: HIGH_RISK (risk 100/100)</span> | Auth: SPF=fail DKIM=fail DMARC=fail
+  - Contains 1 external URL(s): <span class="high">fxp://login-check[.]invalid/portal</span>
+
+<span class="prompt">$</span> <span class="cmd">defenderskills export-index --root .</span>
+<span class="allow">Wrote 58 skills to llms.txt and skills-index.json</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>58</strong><span>validated skills across 8 defensive tracks</span></div>
+      <div class="stat"><strong>12/12</strong><span>MITRE ATT&amp;CK tactics covered &middot; 32 techniques + ATLAS</span></div>
+      <div class="stat"><strong>6</strong><span>read-only, annotated MCP tools</span></div>
+      <div class="stat"><strong>0</strong><span>runtime dependencies, zero network calls</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Why it exists</div>
+      <h2>Agents explain well. Forensic facts need deterministic tools.</h2>
+      <p>Pure prompt-only skill packs hallucinate header fields, forget to defang indicators, and bloat startup context. defenderskills pairs lightweight progressive-disclosure SKILL.md playbooks with stdlib-only read-only analyzers exposed through a CLI and MCP server.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card soft">
+        <div class="icon">01</div>
+        <h3>Deterministic triage</h3>
+        <p>Offline RFC-5322 header and SPF/DKIM/DMARC checks, attachment SHA-256 hashes, IOC extraction, JSONL log summaries, and UTC-normalized timelines run in Python instead of relying on LLM text estimation.</p>
+      </div>
+      <div class="card soft">
+        <div class="icon">02</div>
+        <h3>Progressive disclosure</h3>
+        <p>Every skill keeps YAML frontmatter within 260 characters, so all 58 playbooks can coexist in an agent catalog without flooding the context window. Full workflows load only when relevant.</p>
+      </div>
+      <div class="card soft">
+        <div class="icon">03</div>
+        <h3>Defanged by default</h3>
+        <p>Extracted URLs become <code>hxxp</code>, <code>hxxps</code>, or <code>fxp</code>, and dots become <code>[.]</code>. Raw output requires an explicit flag, so a triage note never becomes a clickable payload.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Skill catalog</div>
+      <h2>58 read-only playbooks across 8 defensive tracks.</h2>
+      <p>Each skill has a distinct workflow, output contract, and human approval gate. Together they cover the full SOC and DFIR loop from alert triage to executive reporting.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Track</th><th>Skills</th><th>What it covers</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>SOC Triage</strong><br><code>soc-triage</code></td><td>9</td><td>Alert triage, false positives, severity scoring, escalation, enrichment plans, alert correlation, queue prioritization, incident declaration checks, SaaS OAuth consent and token abuse</td></tr>
+          <tr><td>2</td><td><strong>Email Defense</strong><br><code>email-defense</code></td><td>6</td><td>Phishing forensics, BEC header checks, attachment triage, DMARC audit, URL reputation prep, quarantine review</td></tr>
+          <tr><td>3</td><td><strong>Threat Hunting</strong><br><code>threat-hunting</code></td><td>9</td><td>Log hunting, auth anomalies, egress beacons, cloud audit review, persistence, lateral movement, process lineage, IOC sweeps, living-off-the-land PowerShell and WMI</td></tr>
+          <tr><td>4</td><td><strong>Incident Response</strong><br><code>incident-response</code></td><td>11</td><td>Incident timelines, containment, root cause, postmortems, evidence preservation, ransomware first hour, ransomware containment, cloud IAM compromise, credential compromise, recovery validation</td></tr>
+          <tr><td>5</td><td><strong>Detection Engineering</strong><br><code>detection-engineering</code></td><td>7</td><td>Detection rule review, noise tuning, coverage gap audit, alert dedup, Sigma rule drafting, detection test plans, AI agent prompt-injection triage</td></tr>
+          <tr><td>6</td><td><strong>Vulnerability Defense</strong><br><code>vuln-defense</code></td><td>6</td><td>CVE impact triage, patch verification, SBOM risk review, configuration hardening, exposed service review, exception review</td></tr>
+          <tr><td>7</td><td><strong>OSINT Enrichment</strong><br><code>osint-enrichment</code></td><td>5</td><td>IOC enrichment prep, domain age triage, infrastructure pivoting, evidence packaging, threat report triage</td></tr>
+          <tr><td>8</td><td><strong>Reporting &amp; Executive</strong><br><code>reporting-exec</code></td><td>5</td><td>Executive incident briefs, shift handoffs, compliance evidence packs, risk register updates, lessons learned</td></tr>
+          <tr><td></td><td><strong>Total</strong></td><td><strong>58</strong></td><td><strong>8 defensive tracks, 100% read-only and offline</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cli">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Forensic CLI</div>
+      <h2>One zero-dependency forensic CLI.</h2>
+      <p>Install with <code>pipx install defenderskills</code> or run with <code>uvx defenderskills</code>. Wheels bundle the complete 58-skill catalog, so validation, catalog browsing, and MCP skill tools work from any directory.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>defenderskills list [--category TRACK]</code></td><td>List skills with category and startup-token estimate; filter by one of the eight tracks in text or JSON.</td></tr>
+          <tr><td><code>defenderskills validate</code></td><td>Validate frontmatter, token budget, naming, and zero-network rules for skill scripts.</td></tr>
+          <tr><td><code>defenderskills doctor</code></td><td>Check the catalog and report warnings; exits non-zero on problems.</td></tr>
+          <tr><td><code>defenderskills matrix [--mitre] [--format markdown|json|navigator]</code></td><td>Render the MITRE ATT&amp;CK &amp; ATLAS coverage matrix or export an ATT&amp;CK Navigator v4.5 layer.</td></tr>
+          <tr><td><code>defenderskills export-index [--root .] [--out-dir DIR]</code></td><td>Generate <code>llms.txt</code> and <code>skills-index.json</code> for AI-agent discovery.</td></tr>
+          <tr><td><code>defenderskills triage-eml &lt;file.eml&gt;</code></td><td>Offline header, auth, hop, attachment hash, defanged IOC, and risk-score verdict.</td></tr>
+          <tr><td><code>defenderskills extract-iocs &lt;file|-&gt;</code></td><td>Extract and defang IPv4s, domains, URLs, emails, SHA-256, and MD5.</td></tr>
+          <tr><td><code>defenderskills summarize-log &lt;log.jsonl&gt;</code></td><td>Summarize time bounds, severity counts, top actors and sources, and IOCs.</td></tr>
+          <tr><td><code>defenderskills timeline &lt;file...&gt;</code></td><td>Merge log exports into a UTC-normalized Markdown incident timeline.</td></tr>
+          <tr><td><code>defenderskills mcp [--root .]</code></td><td>Run the read-only JSON-RPC 2.0 stdio MCP server.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="codebox" style="margin-top:22px"><span class="c"># install the CLI and MCP server</span>
+pipx install defenderskills
+
+<span class="c"># inspect and validate the bundled 58-skill catalog</span>
+defenderskills doctor
+defenderskills validate
+defenderskills list --category threat-hunting
+
+<span class="c"># MITRE ATT&CK/ATLAS matrix, Navigator layer and discovery indexes</span>
+defenderskills matrix --mitre
+defenderskills matrix --mitre --format navigator &gt; defenderskills-navigator.json
+defenderskills export-index --root .
+
+<span class="c"># offline forensic triage</span>
+defenderskills triage-eml suspicious.eml --format json
+defenderskills summarize-log auth-events.jsonl
+defenderskills timeline auth-events.jsonl edr-events.jsonl
+printf 'visit https://example.invalid/login from 203.0.113.9' | defenderskills extract-iocs -</div>
+  </div>
+</section>
+
+<section id="mitre">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">MITRE matrix, Navigator &amp; discovery index</div>
+      <h2>Map every playbook to ATT&amp;CK and ATLAS, then publish the catalog for agents.</h2>
+      <p><code>defenderskills matrix --mitre</code> turns the 58-skill catalog into a coverage report: 28 skills map directly to 32 MITRE techniques across 12/12 ATT&amp;CK tactics (100%), plus the ATLAS AI-agent defense technique <code>AML.T0051</code>. <code>defenderskills export-index</code> writes <code>llms.txt</code> and <code>skills-index.json</code> so agents can discover the full catalog without loading every playbook into context.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Coverage matrix</span>
+        <h3>ATT&amp;CK &amp; ATLAS by tactic</h3>
+        <p><code>defenderskills matrix --mitre --format markdown|json</code> lists each tactic with technique IDs and mapped skills. 12 of 12 enterprise tactics are covered, with <code>AML.T0051</code> for AI-agent prompt-injection defense.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Navigator v4.5</span>
+        <h3>Importable ATT&amp;CK layer</h3>
+        <p><code>--format navigator</code> exports an ATT&amp;CK Navigator v4.5 enterprise layer (31 technique tiles, score and color per technique) that opens directly in the public Navigator.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Discovery indexes</span>
+        <h3>llms.txt &amp; skills-index.json</h3>
+        <p><code>defenderskills export-index</code> regenerates both files for all 58 skills: a progressive-disclosure <code>llms.txt</code> and a machine-readable JSON index of names, tracks, descriptions and startup tokens.</p>
+      </div>
+      <div class="card">
+        <span class="tag">5 new SOC skills</span>
+        <h3>Cloud, SaaS, ransomware, LOTL &amp; AI agents</h3>
+        <p>New playbooks: <code>cloud-iam-compromise</code>, <code>saas-oauth-abuse</code>, <code>ransomware-containment</code>, <code>lotl-powershell-wmi</code> and <code>ai-agent-prompt-injection-triage</code> &mdash; all inside the 260-character frontmatter budget.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Zero network</span>
+        <h3>Static analysis only</h3>
+        <p>The matrix and index generators read local SKILL.md frontmatter and run entirely offline, like the rest of the toolkit. Validation still reports 58 skills with zero spec or network warnings.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Wheel bundled</span>
+        <h3>Works from any directory</h3>
+        <p>Wheels ship the complete 58-skill catalog, so <code>validate</code>, <code>list</code>, <code>matrix</code>, <code>export-index</code> and the read-only MCP tools work outside the checkout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mcp-tools">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">MCP server</div>
+      <h2>Six workspace-jailed tools, annotated read-only.</h2>
+      <p>The stdio server exposes six deterministic tools. Every tool declares <code>readOnlyHint: true</code>, <code>destructiveHint: false</code>, <code>idempotentHint: true</code>, <code>openWorldHint: false</code>, and a human-readable <code>annotations.title</code>. File access is confined to the workspace passed via <code>--root</code>, with symlink escapes rejected.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>What it does</th><th>Annotations</th></tr></thead>
+        <tbody>
+          <tr><td><code>list_skills</code></td><td>List all available defensive skills with category and startup-token metadata.</td><td>read-only &middot; non-destructive &middot; idempotent &middot; closed-world</td></tr>
+          <tr><td><code>get_skill</code></td><td>Read the full SKILL.md instructions for a named kebab-case skill.</td><td>read-only &middot; non-destructive &middot; idempotent &middot; closed-world</td></tr>
+          <tr><td><code>triage_eml</code></td><td>Analyze a local <code>.eml</code> file offline: auth headers, mismatches, attachments, defanged IOCs, risk verdict.</td><td>read-only &middot; non-destructive &middot; idempotent &middot; closed-world</td></tr>
+          <tr><td><code>extract_iocs</code></td><td>Extract and defang IPs, domains, URLs, emails, and file hashes from supplied text.</td><td>read-only &middot; non-destructive &middot; idempotent &middot; closed-world</td></tr>
+          <tr><td><code>summarize_log</code></td><td>Summarize a local JSONL or plaintext security log file read-only.</td><td>read-only &middot; non-destructive &middot; idempotent &middot; closed-world</td></tr>
+          <tr><td><code>build_timeline</code></td><td>Merge local log exports into a sorted, UTC-normalized Markdown incident timeline.</td><td>read-only &middot; non-destructive &middot; idempotent &middot; closed-world</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="codebox" style="margin-top:22px"><span class="c">// add to any stdio MCP client</span>
+{
+  "mcpServers": {
+    "defenderskills": {
+      "command": "defenderskills",
+      "args": ["mcp", "--root", "."]
+    }
+  }
+}
+
+<span class="c"># or install the Agent Skills catalog for Claude Code, Codex, and Cursor</span>
+npx skills add joe-shenouda/defenderskills</div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Safety model</div>
+      <h2>Read-only, offline, and explicit about limits.</h2>
+      <p>defenderskills is built for defensive triage on evidence you already have. It never executes payloads, never changes hosts or accounts, and never sends evidence anywhere.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Offline</span>
+        <h3>Zero network, zero telemetry</h3>
+        <p>No outbound network code, no API keys, and no third-party runtime dependencies. The CI zero-network gate scans the runtime source on every push.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Confined</span>
+        <h3>Workspace jail for MCP</h3>
+        <p>Every MCP file path is resolved, including symlinks, and must stay under the configured <code>--root</code>. Traversal, absolute paths outside the root, and escaping symlinks are rejected.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Defanged</span>
+        <h3>Safe indicators by default</h3>
+        <p>URLs are rewritten to <code>hxxp</code>, <code>hxxps</code>, or <code>fxp</code>, and dots become <code>[.]</code>. Raw mode is explicit for local processing only.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Chronological</span>
+        <h3>UTC-normalized timelines</h3>
+        <p>Timestamps with offsets or <code>Z</code> are converted to UTC and sorted chronologically. Unparseable timestamps are skipped rather than mislabeled as UTC.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Human approval</span>
+        <h3>Containment stays human</h3>
+        <p>All 58 skills keep containment, eradication, blocking, account actions, notifications, and legal or privacy decisions behind explicit analyst or incident commander approval.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Verified</span>
+        <h3>Open source and monitored</h3>
+        <p>MIT licensed, tested across Python 3.10&ndash;3.13 on Ubuntu and Windows, packaged with self-contained wheels, and listed on the <a href="https://m8ven.ai/mcp/joe-shenouda/defenderskills" target="_blank" rel="noopener">M8ven Trust Index</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quick-start">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="kicker">Quick start</div>
+        <h2>From install to offline triage in two commands.</h2>
+        <ul class="checklist">
+          <li><span class="tick">&#10003;</span><span>Requires Python 3.10+ and zero third-party runtime packages.</span></li>
+          <li><span class="tick">&#10003;</span><span>Install the Agent Skills catalog with <code>npx skills add joe-shenouda/defenderskills</code> for Claude Code, Codex, Cursor, or compatible clients.</span></li>
+          <li><span class="tick">&#10003;</span><span>Install the forensic CLI and MCP server with <code>pipx install defenderskills</code> or run it with <code>uvx defenderskills</code>.</span></li>
+          <li><span class="tick">&#10003;</span><span>Confirm the install with <code>defenderskills doctor</code> and <code>defenderskills validate</code>; both should report 58 skills and zero warnings.</span></li>
+          <li><span class="tick">&#10003;</span><span>Map coverage with <code>defenderskills matrix --mitre</code>, export a Navigator layer with <code>--format navigator</code>, and refresh the agent indexes with <code>defenderskills export-index</code>.</span></li>
+          <li><span class="tick">&#10003;</span><span>Point your MCP client at <code>defenderskills mcp --root .</code> and keep evidence inside that workspace.</span></li>
+        </ul>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="btn btn-primary" href="https://github.com/joe-shenouda/defenderskills#quick-start" target="_blank" rel="noopener">Read the README</a>
+          <a class="btn btn-ghost" style="color:var(--navy);border-color:var(--line)" href="https://pypi.org/project/defenderskills/" target="_blank" rel="noopener">PyPI package</a>
+          <a class="btn btn-ghost" style="color:var(--navy);border-color:var(--line)" href="https://github.com/joe-shenouda/defenderskills" target="_blank" rel="noopener">Source on GitHub</a>
+        </div>
+      </div>
+      <div class="codebox"><span class="c"># 1. install Agent Skills</span>
+npx skills add joe-shenouda/defenderskills
+
+<span class="c"># 2. install forensic CLI &amp; MCP server</span>
+pipx install defenderskills
+
+<span class="c"># 3. verify bundled catalog and map MITRE coverage</span>
+defenderskills doctor
+defenderskills validate
+defenderskills matrix --mitre
+defenderskills export-index --root .
+
+<span class="c"># 4. run offline triage</span>
+defenderskills triage-eml suspicious.eml
+defenderskills mcp --root .</div>
+    </div>
+    <div style="margin-top:38px">
+      <div class="shot-frame"><div class="shot-inner"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">www.shenouda.nl/defenderskills/</span></div><img class="demo" src="screenshot.png" alt="defenderskills MITRE ATT&CK and ATLAS coverage matrix, catalog stats and discovery index output" loading="lazy" width="1440" height="900"></div></div>
+      <div class="shot-frame"><div class="shot-inner"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">www.shenouda.nl/defenderskills/</span></div><img class="demo" src="demo.gif?v=2" alt="defenderskills terminal demo: validating 58 skills, rendering the MITRE ATT&CK/ATLAS coverage matrix, exporting a Navigator layer and writing llms.txt" loading="lazy" width="960" height="540" style="margin-top:22px"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="callout">
+      <div class="kicker" style="color:var(--teal-2)">Source of record</div>
+      <h2>Open source, offline, and built for defenders.</h2>
+      <p>defenderskills is MIT-licensed and maintained by Joseph Shenouda. The GitHub repository is the source of record; the PyPI wheel bundles the full 58-skill catalog. For the wider open-source portfolio, browse <a href="https://www.shenouda.nl/coding/" style="color:#9ff0df">shenouda.nl/coding/</a>.</p>
+      <div class="hero-actions" style="margin-bottom:0">
+        <a class="btn btn-primary" href="https://github.com/joe-shenouda/defenderskills" target="_blank" rel="noopener">GitHub repository</a>
+        <a class="btn btn-ghost" href="https://github.com/joe-shenouda/defenderskills/blob/main/SECURITY.md" target="_blank" rel="noopener" style="color:#fff;border-color:rgba(255,255,255,.3)">Security &amp; limits</a>
+        <a class="btn btn-ghost" href="https://github.com/joe-shenouda/defenderskills/issues" target="_blank" rel="noopener" style="color:#fff;border-color:rgba(255,255,255,.3)">Issues &amp; good first issues</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 Joseph Shenouda &middot; <a href="https://www.shenouda.nl/">www.shenouda.nl</a> &middot; <a href="https://github.com/joe-shenouda/defenderskills" target="_blank" rel="noopener">defenderskills on GitHub</a></div>
+    <div><a href="https://pypi.org/project/defenderskills/" target="_blank" rel="noopener">PyPI</a> &middot; <a href="https://m8ven.ai/mcp/joe-shenouda/defenderskills" target="_blank" rel="noopener">M8ven</a> &middot; MIT License</div>
+  </div>
+  <div class="wrap" style="display:block;border-top:1px solid rgba(159,180,199,.22);margin-top:22px;padding-top:16px;line-height:1.9">
+    <p style="margin:0"><strong>Also published on shenouda.nl:</strong> <a style="display:inline" href="https://www.shenouda.nl/threat-actor/">Threat Actor Intelligence Platform</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/comparison/">CTI Directory &amp; Pricing Explorer</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/cti-handbook/">Cyber Intel Handbook</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/cyber-intel-en/">The Epic CTI Handbook</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/2025-breach-audit/">2025 Global Corporate Breach Audit</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/cybersecurity-essentials/">Cybersecurity Essentials, Master Edition</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/red-blue-purple-team/">Red Blue Purple Teaming Strategy</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/zen-osi-model/">The ZEN OSI Model</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/index.html">Cyber Consult</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/joe-shenouda-consult/">Insights &amp; Advisory</a> &middot; <a style="display:inline" href="https://www.shenouda.nl/projects/">All 213 projects</a></p>
+  </div>
+</footer>
+</body>
+</html>
